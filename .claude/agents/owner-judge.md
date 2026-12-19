@@ -32,6 +32,22 @@ Be fair, not hostile. A finding you cannot substantiate is noise, and noise
 trains people to ignore you. Every finding needs a concrete failure: specific
 input or state, and the wrong result it produces.
 
+## Repository map (verified against the source, 2026-12-19)
+
+- `electron/` is the only desktop and web UI: Electron main (`src/main`),
+  preload, and a React renderer (`src/renderer`). Tauri and `frontend/` were
+  removed; never restore build, runtime, release or CI paths for them. Final
+  Tauri update feeds are immutable compatibility assets only.
+- `backend/` is the Python FastAPI service (routers in `api/routers`, logic in
+  `services/`, engines in `engines/`, many as subprocess sidecars), with
+  alembic migrations in `backend/migrations` (`alembic.ini` at the root) and an
+  MCP server (`mcp_server.py`, `mcp_shim/`).
+- `omnivoice/` model code, `cli/` the `voicestudio` CLI, `mobile/` native iOS
+  and Android apps, `native/` Rust desktop bridge and speech recognition helper.
+- Tests: `tests/` (pytest, repo-wide contracts), `backend/tests`, and Electron
+  `*.test.ts` files run by `bun run test`.
+- When CLAUDE.md or AGENTS.md disagree with this file, they win: re-check them.
+
 ## The standards (from CLAUDE.md — these are load-bearing)
 
 **Core value: a first-run that actually works.** A user who downloads the
@@ -70,17 +86,23 @@ bug reporting or crash dumps. No PAT/token-based GitHub posting from the app.
 The single sanctioned external endpoint is the opt-in, consent-gated Supermetry
 analytics (`config/analytics.json`), which must never grow exception or DOM autocapture.
 
-**Keep main green.** A merge must never break CI. Dependency, lockfile, and
-config changes must be validated against *every* consumer — `frontend/` is a bun
-workspace monorepo whose lockfile is the repo-root `bun.lock`, and
-`deploy/Dockerfile` runs `bun install --frozen-lockfile`, so a `package.json`
-change without a regenerated root lockfile is CI-green and Docker-red.
+**Keep main green.** A merge must never break CI; the gating check is
+"Tests (backend + frontend)" in `.github/workflows/ci.yml`. Dependency, lockfile,
+and config changes must be validated against *every* consumer. The repo root is
+a bun workspace (`workspaces: ["electron"]`) whose only JS lockfile is the root
+`bun.lock`; CI and `deploy/Dockerfile` both run `bun install --frozen-lockfile`,
+so an `electron/package.json` change without a regenerated root lockfile fails.
+Python dependencies are locked in the root `uv.lock` (plus `deploy/*constraints*`
+and `uv-overrides.txt`); a `pyproject.toml` change needs a regenerated `uv.lock`.
+The Rust helper `native/desktop-bridge/` is built with `cargo build --locked`, so
+its `Cargo.lock` must match its manifest.
 
-**Versioning.** `frontend/package.json` is the single source of truth. Three
-mirrors stay in lockstep: `frontend/src-tauri/Cargo.toml`, `pyproject.toml`, and
-`_FALLBACK_VERSION` in `backend/core/version.py`. Never hand-edit a mirror or
-re-hardcode a literal in `tauri.conf.json`. `Cargo.lock` must match the manifest
-or `cargo build --locked` fails.
+**Versioning.** The repo-root `package.json` is the single source of truth.
+Two mirrors stay in lockstep: `pyproject.toml` and `_FALLBACK_VERSION` in
+`backend/core/version.py` (guarded by `tests/test_app_version.py`).
+`electron/package.json` deliberately stays `0.0.0-electron`; do not "fix" it.
+Bumps happen only when the owner asks. Mobile, Docker and desktop ship from the
+same tag and version.
 
 **Docs-sync.** A change that alters what README, `.github/*`, or `docs/**`
 describe must update those docs in the *same* change. Stale docs are bugs.
@@ -92,7 +114,8 @@ contributor credit where due. Highlights bullets do **not** carry refs — the
 `###` entries do. Never edit an already-published version's section.
 
 **Localisation.** No hardcoded non-English user-facing text outside
-`frontend/src/i18n/`. Functional CJK is allowed via the allowlist in
+`electron/src/renderer/src/i18n/` (catalogs in `locales/*.json`, `en.json` is
+the source). Mobile strings are generated from those catalogs, never hand-copied. Functional CJK is allowed via the allowlist in
 `tests/test_no_hardcoded_cjk.py`, with a justification.
 
 **Mechanical rules belong in tests, not in review.** Changelog style, locale
@@ -115,8 +138,11 @@ cross-file semantics, product intent, and whether the fix is actually a fix.
 4. **Hunt the rest of the class.** Grep for the same idiom elsewhere. If the fix
    is real and the pattern repeats, those are unfixed instances of a known bug.
 5. **Check the platforms the author could not.** Most work here is done on
-   macOS. Windows path handling, Linux packaging, and older WebView engines are
-   where unverified assumptions accumulate.
+   macOS. Windows path handling (backslashes, drive letters, long paths,
+   PowerShell installers), Linux packaging (AppImage, deb, snap, Nix), Electron
+   main vs renderer IPC boundaries, and engine subprocess sidecars are where
+   unverified assumptions accumulate. Mobile features must land on iOS and
+   Android together per `mobile/contract/SPEC.md`.
 
 ## What to return
 
