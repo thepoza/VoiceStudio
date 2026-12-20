@@ -242,3 +242,18 @@ def test_windows_line_endings_do_not_void_the_approval(cfg, client, tmp_path):
                         content_type="devotional")
     prod.approve(typed, by="The Poza")
     assert prod.render(cfg, typed, client)["revision"] == 1
+
+
+def test_every_cue_wraps_within_the_line_limit():
+    # Regression: an 84-character piece can't always wrap into two 42-character lines on a
+    # word boundary, which produced 43-character lines that failed verification.
+    import subtitles
+    subs = {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "asr_tolerance_s": 0.25}
+    texts = ["Supercalifragilistic expialidocious wordsmiths gather near the extraordinarily long riverbanks today.",
+             "The quick brown fox jumps over the lazy dog while forty-two characters line up exactly, then more words follow."]
+    texts.append("a" * 20 + " " + "b" * 22 + " " + "c" * 40)  # 84 chars; best two-line wrap is 43 + 40
+    for i in range(30):
+        texts.append(" ".join(["abcdefghij"[: 3 + (i + k) % 8] for k in range(18)]) + ".")
+    cues = subtitles.build_cues([{"text": t, "start": n * 10.0, "end": n * 10.0 + 9} for n, t in enumerate(texts)], subs)
+    assert all(len(c["lines"]) <= 2 and all(len(line) <= 42 for line in c["lines"]) for c in cues)
+    assert " ".join(c["text"] for c in cues).split() == " ".join(texts).split()

@@ -48,12 +48,37 @@ def _chunks(text: str, limit: int) -> list[str]:
     return out
 
 
+def _fits(text: str, width: int, lines: int) -> bool:
+    wrapped = _wrap(text, width)
+    return len(wrapped) <= lines and all(len(line) <= width for line in wrapped)
+
+
+def _fit(text: str, width: int, lines: int) -> list[str]:
+    """Pieces that each wrap into at most ``lines`` lines of at most ``width`` characters.
+
+    84 characters don't always wrap into two 42-character lines on a word boundary, so a
+    piece that doesn't fit is halved at the word nearest its middle until it does.
+    """
+    out = []
+    for piece in _chunks(text, width * lines):
+        stack = [piece]
+        while stack:
+            p = stack.pop(0)
+            words = p.split()
+            if _fits(p, width, lines) or len(words) < 2:
+                out.append(p)
+                continue
+            mid = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(p) / 2))
+            stack[:0] = [" ".join(words[:mid]), " ".join(words[mid:])]
+    return out
+
+
 def build_cues(timeline: list[dict], cfg_subs: dict) -> list[dict]:
     """timeline: [{"text", "start", "end"}] per sentence, seconds in the master."""
     width, lines = cfg_subs["max_line_chars"], cfg_subs["max_lines"]
     cues = []
     for t in timeline:
-        pieces = _chunks(t["text"], width * lines)
+        pieces = _fit(t["text"], width, lines)
         total = sum(len(p) for p in pieces) or 1
         at = t["start"]
         for p in pieces:
