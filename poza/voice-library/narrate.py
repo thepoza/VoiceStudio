@@ -31,8 +31,26 @@ class NarrationError(RuntimeError):
     """A problem the person can fix; the message says how."""
 
 
+REGISTRY = Path(__file__).resolve().parents[1] / "production" / "pronunciations.json"
+
+
+def _approved_registry() -> dict:
+    """Approved entries from the POZA AUDIO pronunciation registry (Phase 3), the shared source."""
+    if not REGISTRY.exists():
+        return {}
+    out = {}
+    for e in json.loads(REGISTRY.read_text(encoding="utf-8"))["entries"]:
+        if e["status"] == "approved" and e.get("phonetic"):
+            for word in [e["spelling"], *e.get("variants", [])]:
+                out[word] = {"say": e["phonetic"], "status": "user-approved"}
+    return out
+
+
 def load_config() -> dict:
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    # Only approved pronunciations are applied; the registry wins where both list a word.
+    approved = {k: v for k, v in cfg["pronunciation"].items() if v.get("status") == "user-approved"}
+    cfg["pronunciation"] = {**approved, **_approved_registry()}
     cfg["backend_url"] = os.environ.get("POZA_VOICE_BACKEND", cfg["backend_url"])
     cfg["output_root"] = os.environ.get("POZA_VOICE_OUTPUT", cfg["output_root"])
     return cfg

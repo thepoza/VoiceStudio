@@ -1,0 +1,39 @@
+{
+  "output_root": "C:/POZA-DIGITAL/09-OUTPUT/audio",
+  "first_read_root": "C:/POZA-DIGITAL/09-OUTPUT/publishing/first-read",
+  "brand_voices": "../voice-library/brands.json",
+  "disclosure": "Narration generated using AI voice technology by POZA DIGITAL.",
+  "loudness_presets": {
+    "standard": {"name": "Standard narration", "lufs": -16.0, "true_peak_db": -1.0, "tolerance_lu": 1.0},
+    "short-form": {"name": "Short-form content", "lufs": -14.0, "true_peak_db": -1.0, "tolerance_lu": 1.0}
+  },
+  "voice_presets": {
+    "ad-30s": "short-form",
+    "short-60s": "short-form",
+    "explainer": "standard",
+    "longform": "standard"
+  },
+  "pacing": {
+    "sentence_gap_ms": 220,
+    "paragraph_gap_ms": 650,
+    "section_gap_ms": 1100,
+    "lead_in_ms": 300,
+    "tail_ms": 600
+  },
+  "sections": {"target_seconds": 75, "max_utterance_chars": 260},
+  "exports": {
+    "default": ["wav", "mp3"],
+    "available": ["wav", "mp3", "m4a", "srt", "txt", "md", "json"],
+    "wav": {"sample_rate": 48000, "bits": 24},
+    "mp3": {"bitrate": "192k"},
+    "m4a": {"bitrate": "192k"}
+  },
+  "subtitles": {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "asr_tolerance_s": 0.25},
+  "resources": {"min_free_disk_gb": 3.0, "min_free_ram_gb": 1.5, "cpu_threads": 4},
+  "speed_estimates": {"supertonic3": 0.58, "kittentts": 0.94},
+  "news_content_types": ["news", "political", "civic", "factual"],
+  "content_types": ["news", "political", "civic", "factual", "sports", "devotional", "commercial", "documentary", "other"],
+  "brand_overrides": {
+    "liberia-first-read": {"brand": "poza-digital", "content_type": "news", "loudness": "standard"}
+  }
+}

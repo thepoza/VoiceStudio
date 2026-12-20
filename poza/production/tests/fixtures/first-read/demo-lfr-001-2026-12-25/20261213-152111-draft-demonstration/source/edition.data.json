@@ -1,0 +1,216 @@
+{
+ "meta": {
+  "style": "first-read",
+  "document-title": "Liberia First Read · Edition 1 · DEMONSTRATION: Five research items, one page each way",
+  "author": "POZA Demo Desk",
+  "edition-label": "Demonstration · Edition No. 1",
+  "date-label": "Friday, 25 December 2026",
+  "website": "pozadigital.com",
+  "demo": true,
+  "status": "draft",
+  "masthead_title": "LIBERIA FIRST READ",
+  "masthead_kicker": "A POZA DIGITAL PUBLICATION",
+  "masthead_tagline": "WHAT'S NEW. WHY IT MATTERS."
+ },
+ "blocks": {
+  "masthead": {
+   "logo": "media/poza-mark.png",
+   "edition-label": "Demonstration · Edition No. 1",
+   "date-label": "Friday, 25 December 2026",
+   "website": "pozadigital.com",
+   "headline": "DEMONSTRATION: Five research items, one page each way",
+   "subtitle": "Layout test of the electronic newspaper"
+  },
+  "editor-note": {
+   "label": "This week",
+   "author": "POZA Demo Desk"
+  },
+  "toc": {
+   "title": "In this edition",
+   "items": [
+    {
+     "headline": "DEMO research item 1: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "anchor": "item-1"
+    },
+    {
+     "headline": "DEMO research item 2: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "anchor": "item-2"
+    },
+    {
+     "headline": "DEMO research item 3: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "anchor": "item-3"
+    },
+    {
+     "headline": "DEMO research item 4: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "anchor": "item-4"
+    },
+    {
+     "headline": "DEMO research item 5: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "anchor": "item-5"
+    }
+   ]
+  },
+  "a-25233b19": {
+   "number": 1,
+   "headline": "DEMO research item 1: what a summary looks like",
+   "publisher": "Example Research Institute (placeholder)",
+   "date": "2026-12-11",
+   "url": "https://example.org/demo-report-1",
+   "anchor": "item-1"
+  },
+  "a-25233b19-new": {
+   "label": "What is new"
+  },
+  "a-25233b19-why": {
+   "label": "Why it matters"
+  },
+  "a-25233b19-kf": {
+   "title": "Key findings"
+  },
+  "a-25233b19-poza": {
+   "title": "POZA editorial interpretation"
+  },
+  "a-16b11b18": {
+   "number": 2,
+   "headline": "DEMO research item 2: what a summary looks like",
+   "publisher": "Example Research Institute (placeholder)",
+   "date": "2026-12-12",
+   "url": "https://example.org/demo-report-2",
+   "anchor": "item-2"
+  },
+  "a-16b11b18-new": {
+   "label": "What is new"
+  },
+  "a-16b11b18-why": {
+   "label": "Why it matters"
+  },
+  "a-16b11b18-kf": {
+   "title": "Key findings"
+  },
+  "a-16b11b18-poza": {
+   "title": "POZA editorial interpretation"
+  },
+  "a-16b11b18-read": {
+   "title": "Recommended reading"
+  },
+  "a-6f1849ad": {
+   "number": 3,
+   "headline": "DEMO research item 3: what a summary looks like",
+   "publisher": "Example Research Institute (placeholder)",
+   "date": "2026-12-13",
+   "url": "https://example.org/demo-report-3",
+   "anchor": "item-3"
+  },
+  "a-6f1849ad-img": {
+   "src": "media/img-eac116dd.svg",
+   "missing": null,
+   "caption": "Demonstration graphic: invented shapes, no data.",
+   "credit": "POZA Publishing House test graphic",
+   "credit-label": "Graphic",
+   "alt": "Demonstration graphic"
+  },
+  "a-6f1849ad-new": {
+   "label": "What is new"
+  },
+  "a-6f1849ad-why": {
+   "label": "Why it matters"
+  },
+  "a-6f1849ad-kf": {
+   "title": "Key findings"
+  },
+  "a-6f1849ad-poza": {
+   "title": "POZA editorial interpretation"
+  },
+  "a-e068f853": {
+   "number": 4,
+   "headline": "DEMO research item 4: what a summary looks like",
+   "publisher": "Example Research Institute (placeholder)",
+   "date": "2026-12-14",
+   "url": "https://example.org/demo-report-4",
+   "anchor": "item-4"
+  },
+  "a-e068f853-new": {
+   "label": "What is new"
+  },
+  "a-e068f853-why": {
+   "label": "Why it matters"
+  },
+  "a-e068f853-kf": {
+   "title": "Key findings"
+  },
+  "a-e068f853-poza": {
+   "title": "POZA editorial interpretation"
+  },
+  "a-60bcf9ad": {
+   "number": 5,
+   "headline": "DEMO research item 5: what a summary looks like",
+   "publisher": "Example Research Institute (placeholder)",
+   "date": "2026-12-15",
+   "url": "https://example.org/demo-report-5",
+   "anchor": "item-5"
+  },
+  "a-60bcf9ad-new": {
+   "label": "What is new"
+  },
+  "a-60bcf9ad-why": {
+   "label": "Why it matters"
+  },
+  "a-60bcf9ad-kf": {
+   "title": "Key findings"
+  },
+  "a-60bcf9ad-poza": {
+   "title": "POZA editorial interpretation"
+  },
+  "sources-page": {
+   "number": 0,
+   "title": "Sources",
+   "description": "Every source referred to in this edition.",
+   "break": false,
+   "show-header": true
+  },
+  "bibliography": {
+   "entries": [
+    {
+     "title": "DEMO research item 1: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "date": "2026-12-11",
+     "url": "https://example.org/demo-report-1",
+     "used-in": "DEMO research item 1: what a summary looks like"
+    },
+    {
+     "title": "DEMO research item 2: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "date": "2026-12-12",
+     "url": "https://example.org/demo-report-2",
+     "used-in": "DEMO research item 2: what a summary looks like"
+    },
+    {
+     "title": "DEMO research item 3: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "date": "2026-12-13",
+     "url": "https://example.org/demo-report-3",
+     "used-in": "DEMO research item 3: what a summary looks like"
+    },
+    {
+     "title": "DEMO research item 4: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "date": "2026-12-14",
+     "url": "https://example.org/demo-report-4",
+     "used-in": "DEMO research item 4: what a summary looks like"
+    },
+    {
+     "title": "DEMO research item 5: what a summary looks like",
+     "publisher": "Example Research Institute (placeholder)",
+     "date": "2026-12-15",
+     "url": "https://example.org/demo-report-5",
+     "used-in": "DEMO research item 5: what a summary looks like"
+    }
+   ]
+  }
+ }
+}

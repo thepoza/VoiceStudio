@@ -1,0 +1,99 @@
+{
+  "schema": "poza-publication/1",
+  "producer": "POZA Publishing House V1.0",
+  "publication": "Liberia First Read",
+  "template": {
+    "id": "first-read",
+    "version": "1.0"
+  },
+  "edition": {
+    "id": "demo-lfr-001-2026-12-25",
+    "number": 1,
+    "date": "2026-12-25",
+    "title": "DEMONSTRATION: Five research items, one page each way",
+    "subtitle": "Layout test of the electronic newspaper",
+    "author": "POZA Demo Desk"
+  },
+  "status": "draft",
+  "demonstration": true,
+  "revision": 2,
+  "approved": null,
+  "rendered_at": "2026-12-13T21:21:11.564Z",
+  "render_id": 7,
+  "pages": 4,
+  "page_starts": [
+    {
+      "page-no": 0,
+      "title": "Sources",
+      "physical": 3
+    }
+  ],
+  "checks": [
+    {
+      "level": "info",
+      "area": "Pages",
+      "message": "4 pages (this publication's length follows its content)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DEMO research item 1: what a summary looks like",
+      "publisher": "Example Research Institute (placeholder)",
+      "date": "2026-12-11",
+      "url": "https://example.org/demo-report-1",
+      "used-in": "DEMO research item 1: what a summary looks like"
+    },
+    {
+      "title": "DEMO research item 2: what a summary looks like",
+      "publisher": "Example Research Institute (placeholder)",
+      "date": "2026-12-12",
+      "url": "https://example.org/demo-report-2",
+      "used-in": "DEMO research item 2: what a summary looks like"
+    },
+    {
+      "title": "DEMO research item 3: what a summary looks like",
+      "publisher": "Example Research Institute (placeholder)",
+      "date": "2026-12-13",
+      "url": "https://example.org/demo-report-3",
+      "used-in": "DEMO research item 3: what a summary looks like"
+    },
+    {
+      "title": "DEMO research item 4: what a summary looks like",
+      "publisher": "Example Research Institute (placeholder)",
+      "date": "2026-12-14",
+      "url": "https://example.org/demo-report-4",
+      "used-in": "DEMO research item 4: what a summary looks like"
+    },
+    {
+      "title": "DEMO research item 5: what a summary looks like",
+      "publisher": "Example Research Institute (placeholder)",
+      "date": "2026-12-15",
+      "url": "https://example.org/demo-report-5",
+      "used-in": "DEMO research item 5: what a summary looks like"
+    }
+  ],
+  "media": [
+    {
+      "file": "poza-mark.png",
+      "assetId": "poza-mark",
+      "title": "Official POZA mark",
+      "credit": "POZA DIGITAL",
+      "source": "POZA Motion Studio design system",
+      "rights": "POZA DIGITAL brand asset",
+      "origin": "built-in",
+      "original": "C:\\POZA-DIGITAL\\04-PUBLISHING\\poza-publishing\\templates\\_shared\\media\\poza-mark.png"
+    },
+    {
+      "file": "img-eac116dd.svg",
+      "assetId": "img-eac116dd",
+      "title": "Demonstration graphic (acceptance test)",
+      "credit": "POZA Publishing House test graphic",
+      "source": "scripts/fixtures/demo-illustration.svg",
+      "rights": "Test asset made for the acceptance test",
+      "origin": "library-copy",
+      "original": "demo-illustration.svg"
+    }
+  ],
+  "findings": [],
+  "note": "DRAFT: not approved for publication. A successful render does not mean the content is factually verified."
+}

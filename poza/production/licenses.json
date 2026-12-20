@@ -1,0 +1,56 @@
+{
+  "schema": "poza-audio-licenses/1",
+  "note": "POZA's own licence decisions. Not legal advice. Upstream's backend/config/model_licenses.json is not edited; it lists these models as not independently reviewed. Anything not listed here is blocked.",
+  "engines": {
+    "supertonic3": {
+      "model": "Supertone/supertonic-3",
+      "licence": "OpenRAIL-M",
+      "commercial": true,
+      "purposes": ["commercial", "internal-test"],
+      "status": "cleared",
+      "reviewed_by": "The Poza",
+      "reviewed_on": "2026-12-19",
+      "evidence": "https://huggingface.co/Supertone/supertonic-3",
+      "conditions": "Use-based restrictions of the OpenRAIL-M licence apply (no deception, impersonation, harassment or other listed banned uses). Supertone claims no rights in the output.",
+      "supplementary_disclosure": ""
+    },
+    "kittentts": {
+      "model": "KittenML/kitten-tts-mini-0.8",
+      "licence": "Apache-2.0",
+      "commercial": true,
+      "purposes": ["commercial", "internal-test"],
+      "status": "cleared",
+      "reviewed_by": "The Poza",
+      "reviewed_on": "2026-12-19",
+      "evidence": "https://huggingface.co/KittenML/kitten-tts-mini-0.8",
+      "conditions": "",
+      "supplementary_disclosure": ""
+    },
+    "omnivoice": {
+      "model": "k2-fsa/OmniVoice",
+      "licence": "CC-BY-NC (non-commercial weights)",
+      "commercial": false,
+      "purposes": [],
+      "status": "blocked",
+      "reviewed_by": "The Poza",
+      "reviewed_on": "2026-12-19",
+      "evidence": "https://huggingface.co/k2-fsa/OmniVoice",
+      "conditions": "Non-commercial. Never used for POZA productions.",
+      "supplementary_disclosure": ""
+    }
+  },
+  "voices": {
+    "stock": {
+      "kind": "stock",
+      "note": "Preset voices that ship with a cleared engine. Not cloned from anyone; covered by the engine's licence.",
+      "consent_required": false
+    },
+    "cloned": {
+      "kind": "cloned",
+      "note": "A voice cloned from a real person. Needs a consent record in consents before any use.",
+      "consent_required": true
+    }
+  },
+  "consents": {},
+  "history": []
+}
