@@ -92,8 +92,8 @@ and config changes must be validated against *every* consumer. The repo root is
 a bun workspace (`workspaces: ["electron"]`) whose only JS lockfile is the root
 `bun.lock`; CI and `deploy/Dockerfile` both run `bun install --frozen-lockfile`,
 so an `electron/package.json` change without a regenerated root lockfile fails.
-Python dependencies are locked in the root `uv.lock` (plus `deploy/*constraints*`
-and `uv-overrides.txt`); a `pyproject.toml` change needs a regenerated `uv.lock`.
+Python dependencies are locked in the root `uv.lock` (plus `deploy/*-constraints.txt`
+and `deploy/uv-overrides.txt`); a `pyproject.toml` change needs a regenerated `uv.lock`.
 The Rust helper `native/desktop-bridge/` is built with `cargo build --locked`, so
 its `Cargo.lock` must match its manifest.
 
