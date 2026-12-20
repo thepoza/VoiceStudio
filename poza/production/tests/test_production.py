@@ -316,3 +316,14 @@ def test_checker_accepts_correct_timing_despite_repeats_and_early_word_starts():
 def test_checker_still_catches_drifted_subtitles():
     result = _check_case(shift=0.6)
     assert result["status"] == "unverified" and any("from the speech" in p for p in result["problems"])
+
+
+def test_recheck_reruns_the_timing_check_without_touching_the_master(cfg, client):
+    folder = prod.create(cfg, brand_id="poza-digital", project="demo", text=SCRIPT, mode="NARRATE",
+                         content_type="sports", exports=["wav", "srt"])
+    out = prod.render(cfg, folder, client)
+    before = {k: _sha(folder / v) for k, v in out["files"].items()}
+    again = prod.recheck_subtitles(cfg, folder, client)
+    assert again["status"] == "unverified" and "404" in again["reason"]
+    assert Path(again["report"]).exists()
+    assert {k: _sha(folder / v) for k, v in out["files"].items()} == before

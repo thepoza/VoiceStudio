@@ -92,6 +92,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--fallback", action="store_true")
 
     for name, helptext in [("approve", "approve a DRAFT script"), ("render", "render or resume (retry)"),
+                           ("recheck", "re-run the subtitle timing check on the latest master"),
                            ("status", "progress, estimate and last result"), ("pause", "pause after this section"),
                            ("cancel", "cancel after this sentence")]:
         p = sub.add_parser(name, help=helptext)
@@ -222,6 +223,8 @@ def dispatch(a, cfg: dict, client):  # noqa: C901 - one branch per command
     if a.cmd == "take":
         prod.select_take(a.folder, a.section, a.take)
         return prod.finish(cfg, a.folder, client) if a.remaster else prod.status(cfg, a.folder)
+    if a.cmd == "recheck":
+        return prod.recheck_subtitles(cfg, a.folder, client)
     if a.cmd == "status":
         return prod.status(cfg, a.folder)
     if a.cmd in ("pause", "cancel"):

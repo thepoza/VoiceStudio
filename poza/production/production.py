@@ -520,6 +520,41 @@ def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> d
             "publish_description": f"publish-r{revision}.txt"}
 
 
+def recheck_subtitles(cfg: dict, folder: Path, client) -> dict:
+    """Re-run the subtitle timing check on the latest master without re-rendering anything.
+
+    Useful after the recogniser becomes available. The result is saved as a new file next to
+    the master; the master and its SRT are not touched.
+    """
+    folder = Path(folder)
+    state = load(folder)
+    if not state["revisions"]:
+        raise ProductionError("This production has no master yet.")
+    meta = state["revisions"][-1]
+    if "wav" not in meta["files"]:
+        raise ProductionError("The timing check needs the WAV export of this master.")
+    pacing, voice = cfg["pacing"], state["voice"]
+    gap = pacing["section_gap_ms"] * voice["gap_scale"] / 1000
+    timeline, t = [], pacing["lead_in_ms"] / 1000
+    for i, used in enumerate(meta["sections"]):
+        take = read_json((folder / used["file"]).with_suffix(".json"))
+        timeline += [{"text": u["text"], "start": t + u["start"], "end": t + u["end"]} for u in take["timeline"]]
+        t += take["seconds"] + (gap if i + 1 < len(meta["sections"]) else 0)
+    cues = subtitles.build_cues(timeline, cfg["subtitles"])
+    wav_path = folder / meta["files"]["wav"]
+    master_audio, sr = sf.read(wav_path, dtype="float32")
+    words = client.words(wav_path.read_bytes())
+    check = subtitles.verify(cues, len(master_audio) / sr, cfg["subtitles"], words,
+                             getattr(client, "words_error", ""), audio=master_audio, sr=sr)
+    stamp = now_iso().replace(":", "")[:17]
+    out = folder / "master" / f"{Path(meta['files']['wav']).stem}.subtitle-check-{stamp}.json"
+    write_json(out, {"revision": meta["revision"], "checked_at": now_iso(), **check}, create_only=True)
+    meta.setdefault("subtitle_rechecks", []).append({"file": str(out.relative_to(folder)), "status": check["status"]})
+    save(folder, state)
+    return {"folder": str(folder), "revision": meta["revision"], "status": check["status"],
+            "reason": check["reason"], "report": str(out)}
+
+
 def find(cfg: dict, *, brand_id: str | None = None, limit: int = 20) -> list[dict]:
     root = Path(cfg["output_root"])
     if not root.exists():
