@@ -24,8 +24,12 @@ forcing anything.
 
 ## After every update
 
-1. Re-run setup with CPU torch:
-   `OMNIVOICE_TORCH_VARIANT=cpu bun install --frozen-lockfile && bun run setup:api`
+1. Re-run setup with CPU torch (export it so both commands see it):
+
+   ```bash
+   export OMNIVOICE_TORCH_VARIANT=cpu
+   bun install --frozen-lockfile && bun run setup:api
+   ```
 2. Database migrations run on start (alembic); back up
    `VoiceStudio-dev-data\data` first if the update mentions schema changes.
 3. Run the suites and compare to the baseline in SETUP.md. New failures outside

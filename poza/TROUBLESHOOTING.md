@@ -16,10 +16,17 @@
 | Group | Count | Cause | Fix |
 |---|---|---|---|
 | Electron GPU test | 1 | Test reads the real GPU instead of a mocked one | Test bug; app picked the right device |
-| Shell tests | 131 | Windows `bash` is the empty WSL stub | Put Git Bash first on PATH; all 131 then pass |
+| Shell tests | 131 | Windows `bash` is the empty WSL stub (PATH order doesn't help) | Run with the local plugin `VoiceStudio-dev-data\rerun\winfix.py`; all 131 then pass (see below) |
 | Build/release script tests | 69 | `python3` opens the Microsoft Store stub | Disable the App Execution Alias for python3, or alias it to the real Python |
 | POSIX assumptions | 69 | Tests expect Linux/macOS paths, filenames or tools | Expected on Windows; upstream CI covers them on Linux/macOS |
 | Smart Fit export (`tests/test_smart_fit_export.py`) | 3 | Exported video ends 0.5–0.8 s before its audio | **Possible real bug.** Not yet traced. Check before relying on Smart Fit dubbing exports. |
+
+Shell tests with the Git Bash plugin (Git Bash):
+
+```bash
+cd /c/POZA-DIGITAL/VoiceStudio-dev
+PYTHONPATH='C:\POZA-DIGITAL\VoiceStudio-dev-data\rerun' uv run --no-sync pytest tests -q -p winfix
+```
 
 Logs: `C:\POZA-DIGITAL\VoiceStudio-dev-data\logs`. Backend log:
 `C:\POZA-DIGITAL\VoiceStudio-dev-data\data\omnivoice.log`.

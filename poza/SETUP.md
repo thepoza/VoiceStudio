@@ -100,9 +100,10 @@ that folder private (it can hold sign-in details).
 |---|---|---|---|---|
 | Type check | `bun run typecheck` | pass | – | – |
 | Electron | `bun run test` | 6,659 | 1 | 36 |
-| Python (repo) | `uv run pytest tests -q` | 19,074 | 273 + 14 errors | 280 (+8 xfail, 1 xpass) |
-| Python (backend) | `uv run pytest backend/tests -q` | 771 | 0 | 14 |
+| Python (repo) | `uv run --no-sync pytest tests -q` | 19,074 | 273 + 14 errors | 280 (+8 xfail, 1 xpass) |
+| Python (backend) | `uv run --no-sync pytest backend/tests -q` | 771 | 0 | 14 |
 
+Always use `--no-sync`: a plain `uv run` can reinstall the CUDA build.
 Almost all failures come from this Windows setup, not the app. See
 [TROUBLESHOOTING.md](TROUBLESHOOTING.md). Treat these numbers as the baseline:
 after an upstream update, new failures outside these groups are real.
