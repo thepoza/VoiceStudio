@@ -166,7 +166,8 @@ _COMMON = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "
            "by", "we", "he", "she", "you", "i", "so", "be", "was", "are", "that", "this", "with", "from"}
 
 
-def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[str], list[str], dict]:
+def _asr_checks(cues: list[dict], words: list[dict], tol: float,
+                relisten=None) -> tuple[list[str], list[str], dict]:
     """Each cue's words, matched only to recognised words near that cue, must fall inside it.
 
     Matching is local (within 1.5 s of the cue) so a script that repeats a passage can't
@@ -198,8 +199,20 @@ def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[s
         matched += len(hits)
         inside_share = sum(outside(h, c) <= tol for h in hits) / max(len(ref), 1)
         if len(ref) >= 4 and inside_share < 0.5:
-            problems.append(f"cue {c['index']}: only {inside_share:.0%} of its words were recognised "
-                            "inside it")
+            # A long transcription sometimes skips a sentence. Listen to just this cue's audio:
+            # if its words are there, the cue is right and the skip was the recogniser's.
+            heard = relisten(c["start"], c["end"]) if relisten else None
+            got = [_norm(w.get("word", "")) for w in heard or [] if _norm(w.get("word", ""))]
+            share = (sum(size for _, _, size in SequenceMatcher(None, ref, got, autojunk=False)
+                         .get_matching_blocks()) / len(ref)) if got else 0.0
+            if share >= 0.7:
+                # Those words were heard, in this cue: count them toward overall coverage.
+                matched += max(0, round(share * len(ref)) - len(hits))
+                notes.append(f"cue {c['index']}: skipped by the full transcription; confirmed by "
+                             f"listening to the cue alone ({share:.0%} of its words)")
+            else:
+                problems.append(f"cue {c['index']}: only {inside_share:.0%} of its words were recognised "
+                                "inside it")
         if not hits:
             continue
         checked += 1
@@ -289,7 +302,7 @@ def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: in
 
 
 def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] | None,
-           asr_error: str = "", audio=None, sr: int = 48000) -> dict:
+           asr_error: str = "", audio=None, sr: int = 48000, relisten=None) -> dict:
     """Structure, then speech edges from the audio, then recognised words (see module doc)."""
     problems, notes = [], []
     prev_end = 0.0
@@ -319,7 +332,7 @@ def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] 
         edges.update(info)
     asr = {"ran": False, "error": asr_error}
     if words:
-        p, n, info = _asr_checks(cues, words, tol)
+        p, n, info = _asr_checks(cues, words, tol, relisten)
         problems += p
         notes += n
         asr = {"ran": True, **info, "tolerance_s": tol}

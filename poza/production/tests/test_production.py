@@ -409,3 +409,18 @@ def test_split_is_not_moved_by_a_pair_heard_seconds_apart():
     assert result["status"] == "unverified"
     assert any("can't be right" in p for p in result["problems"])
     assert any("recognised inside it" in p for p in subtitles.verify(cues, 56.0, subs, words)["problems"])
+
+
+def test_a_cue_the_full_transcript_skipped_is_confirmed_by_listening_to_it_alone():
+    import subtitles
+    subs = {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "hard_max_cps": 30,
+            "min_problem_cue_s": 0.5, "asr_tolerance_s": 0.25}
+    cues = [{"index": 1, "text": "From Example Research Institute, placeholder.", "lines": ["x"],
+             "start": 1.0, "end": 3.5}]
+    words = [{"word": "unrelated", "start": 5.0, "end": 5.3}]
+    assert subtitles.verify(cues, 6.0, subs, words)["status"] == "unverified"
+    heard = [{"word": w, "start": 0, "end": 0} for w in "From example research institute placeholder".split()]
+    ok = subtitles.verify(cues, 6.0, subs, words, relisten=lambda s, e: heard)
+    assert ok["status"] == "verified" and "confirmed by listening" in ok["notes"][0]
+    wrong = subtitles.verify(cues, 6.0, subs, words, relisten=lambda s, e: [{"word": "hello", "start": 0, "end": 0}])
+    assert wrong["status"] == "unverified"

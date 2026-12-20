@@ -407,6 +407,19 @@ def disclosure(cfg: dict, licence: dict, extra: list[str] | None = None) -> list
     return lines
 
 
+def _relistener(client, audio_data, sr: int):
+    """Transcribe one cue's stretch of the master on its own (padding 0.2 s each side)."""
+    def relisten(start: float, end: float):
+        lo, hi = max(0, int((start - 0.2) * sr)), min(len(audio_data), int((end + 0.2) * sr))
+        if hi <= lo:
+            return None
+        try:
+            return client.words(audio.wav_bytes(audio_data[lo:hi], sr, "PCM_16"))
+        except Exception:
+            return None
+    return relisten
+
+
 def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> dict:
     folder = Path(folder)
     state = load(folder)
@@ -469,7 +482,8 @@ def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> d
             words, asr_error = None, f"transcription failed: {e}"[:200]
     subtitles.refine_splits(cues, words, mastered, audio.RATE, min_cue_s=cfg["subtitles"]["min_cue_s"],
                             max_rate_cps=cfg["subtitles"]["hard_max_cps"])
-    check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error, audio=mastered, sr=audio.RATE)
+    check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error, audio=mastered, sr=audio.RATE,
+                             relisten=_relistener(client, mastered, audio.RATE) if words else None)
     if "srt" in state["exports"]:
         write_bytes(mdir / f"{base}.srt", subtitles.to_srt(cues).encode("utf-8"), create_only=True)
         files["srt"] = f"master/{base}.srt"
@@ -549,7 +563,8 @@ def recheck_subtitles(cfg: dict, folder: Path, client) -> dict:
     subtitles.refine_splits(cues, words, master_audio, sr, min_cue_s=cfg["subtitles"]["min_cue_s"],
                             max_rate_cps=cfg["subtitles"]["hard_max_cps"])
     check = subtitles.verify(cues, len(master_audio) / sr, cfg["subtitles"], words,
-                             getattr(client, "words_error", ""), audio=master_audio, sr=sr)
+                             getattr(client, "words_error", ""), audio=master_audio, sr=sr,
+                             relisten=_relistener(client, master_audio, sr) if words else None)
     stamp = now_iso().replace(":", "")[:17]
     out = folder / "master" / f"{Path(meta['files']['wav']).stem}.subtitle-check-{stamp}.json"
     write_json(out, {"revision": meta["revision"], "checked_at": now_iso(), **check}, create_only=True)
