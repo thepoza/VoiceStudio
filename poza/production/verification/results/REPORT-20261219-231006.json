@@ -1,0 +1,210 @@
+{
+  "started_at": "2026-12-19T23:10:06-06:00",
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "cores": 4,
+    "threads": 8,
+    "ram_gb": 15.9,
+    "os": "Windows-10-10.0.19045-SP0",
+    "free_disk_gb_before": 17.7,
+    "free_disk_gb_after": 17.7
+  },
+  "health": {
+    "status": "ok",
+    "device": "cpu",
+    "engine": "kittentts",
+    "version": "0.6.2-beta.1"
+  },
+  "cases": [
+    {
+      "case": "short",
+      "brand": "soccer-attitude",
+      "engine": "supertonic3",
+      "voice": "M1",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\soccer-attitude\\phase3-verification\\2026-12-19\\short-soccer-attitude-v6",
+      "words": 53,
+      "sections": 1,
+      "audio_s": 15.8,
+      "wall_s": 26.5,
+      "rtf": 1.679,
+      "estimated_work_s": 20.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -14.2,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 1.3,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -14.5,
+          "true_peak_dbtp": -2.2,
+          "loudness_range_lu": 1.3,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -14.2,
+          "true_peak_dbtp": -1.8,
+          "loudness_range_lu": 1.3,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 7,
+        "problems": [],
+        "notes": [
+          "cue 3 reads fast (21 characters per second)",
+          "cue 4 reads fast (21 characters per second)",
+          "cue 5 reads fast (24 characters per second)",
+          "cue 7 reads fast (23 characters per second)"
+        ],
+        "edges": {
+          "ran": true,
+          "starts_checked": 7,
+          "worst_start_s": 0.036,
+          "ends_checked": 7,
+          "worst_end_overrun_s": 0.0
+        },
+        "asr": {
+          "ran": true,
+          "word_match": 0.925,
+          "cues_checked": 7,
+          "worst_word_outside_s": 0.0,
+          "tolerance_s": 0.25
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 2600,
+        "tool_peak_mb": 69,
+        "min_free_ram_mb": 2883,
+        "cpu_avg_pct": 56,
+        "backend_found": true
+      },
+      "length_note": "16 s is outside the 60-second YouTube Short range of 45-60 s."
+    },
+    {
+      "case": "short",
+      "brand": "soccer-attitude",
+      "engine": "kittentts",
+      "voice": "expr-voice-5-m",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\soccer-attitude\\phase3-verification\\2026-12-19\\short-soccer-attitude-fallback-v4",
+      "words": 53,
+      "sections": 1,
+      "audio_s": 21.1,
+      "wall_s": 32.6,
+      "rtf": 1.544,
+      "estimated_work_s": 37.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -14.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.2,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -14.3,
+          "true_peak_dbtp": -2.3,
+          "loudness_range_lu": 2.2,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -14.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.3,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 7,
+        "problems": [],
+        "notes": [],
+        "edges": {
+          "ran": true,
+          "starts_checked": 7,
+          "worst_start_s": 0.049,
+          "ends_checked": 7,
+          "worst_end_overrun_s": 0.0
+        },
+        "asr": {
+          "ran": true,
+          "word_match": 0.906,
+          "cues_checked": 7,
+          "worst_word_outside_s": 0.0,
+          "tolerance_s": 0.25
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 2018,
+        "tool_peak_mb": 68,
+        "min_free_ram_mb": 2966,
+        "cpu_avg_pct": 52,
+        "backend_found": true
+      },
+      "length_note": "21 s is outside the 60-second YouTube Short range of 45-60 s."
+    }
+  ],
+  "recovery": [
+    {
+      "check": "cancel then resume",
+      "passed": true,
+      "detail": "cancelled with 0 section(s) done, resumed to revision 1"
+    },
+    {
+      "check": "pause then resume",
+      "passed": true,
+      "detail": "paused after section 1, resumed to completion"
+    },
+    {
+      "check": "regenerate one section",
+      "passed": true,
+      "detail": "section 2 regenerated in 39 s; revision 2 written, revision 1 unchanged"
+    },
+    {
+      "check": "VoiceStudio stopped",
+      "passed": true,
+      "detail": "VoiceStudio is not running. Start it with poza/voice-library/start-backend.sh (Git Bash), wait until it says it is ready, then try again."
+    },
+    {
+      "check": "non-commercial model blocked",
+      "passed": true,
+      "detail": "Engine 'omnivoice' (CC-BY-NC (non-commercial weights)) is not cleared for commercial use: Non-commercial. Never used for POZA productions.."
+    },
+    {
+      "check": "draft and news gates",
+      "passed": true,
+      "detail": [
+        "This script is a DRAFT waiting for approval. Approve it before generating audio.",
+        "This is civic content. Record its editorial verification (who verified it and the sources) before production."
+      ]
+    },
+    {
+      "check": "disk floor",
+      "passed": true,
+      "detail": "Only 19.0 GB free on the output drive (minimum 1000000 GB). Free some space, then retry."
+    }
+  ],
+  "finished_at": "2026-12-19T23:16:46-06:00"
+}
