@@ -162,7 +162,7 @@ def create(cfg: dict, *, brand_id: str, project: str, text: str | None = None, f
         kind, raw_text = ingest.read_file(file)
         source_name, source_bytes = Path(file).name, Path(file).read_bytes()
     elif text is not None and text.strip():
-        kind, raw_text = "text", text
+        kind, raw_text = "text", ingest.normalize_newlines(text)
         source_name, source_bytes = "script.md", text.encode("utf-8")
     else:
         raise ProductionError("Give a script: typed text or a .txt, .md or .srt file.")
@@ -203,6 +203,7 @@ def _event(state: dict, what: str, **info) -> None:
 
 def edit_script(cfg: dict, folder: Path, text: str, *, by: str) -> dict:
     """Replace a DRAFT's text (Claude's rewrite or the owner's edits). Clears any approval."""
+    text = ingest.normalize_newlines(text)
     state = load(folder)
     if state["script"]["mode"] == "NARRATE":
         raise Refused("NARRATE scripts are narrated as supplied and are not rewritten.")
@@ -221,7 +222,8 @@ def edit_script(cfg: dict, folder: Path, text: str, *, by: str) -> dict:
 
 
 def current_text(folder: Path) -> str:
-    return (Path(folder) / "script" / "current.md").read_text(encoding="utf-8")
+    # Bytes, not read_text(): no newline translation, so the text hashes as it was approved.
+    return (Path(folder) / "script" / "current.md").read_bytes().decode("utf-8")
 
 
 def approve(folder: Path, *, by: str) -> dict:

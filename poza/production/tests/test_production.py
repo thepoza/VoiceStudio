@@ -228,3 +228,17 @@ def test_low_disk_is_refused(cfg, client):
     folder = prod.create(cfg, brand_id="ascend", project="x", text="Hello.", mode="NARRATE", content_type="other")
     with pytest.raises(ProductionError, match="free on the output drive"):
         prod.render(cfg, folder, client)
+
+
+def test_windows_line_endings_do_not_void_the_approval(cfg, client, tmp_path):
+    # Regression: a CRLF script was hashed with \r\n at creation but read back with \n,
+    # so every Windows-saved file was refused as "changed after it was approved".
+    src = tmp_path / "crlf.txt"
+    src.write_bytes(b"Line one is here.\r\n\r\nLine two is here.\r\n")
+    folder = prod.create(cfg, brand_id="ascend", project="crlf", file=src, content_type="devotional")
+    assert prod.render(cfg, folder, client)["revision"] == 1
+    assert (folder / "source" / "crlf.txt").read_bytes() == src.read_bytes()  # original kept byte for byte
+    typed = prod.create(cfg, brand_id="ascend", project="crlf", text="Typed.\r\nDraft.", mode="DRAFT",
+                        content_type="devotional")
+    prod.approve(typed, by="The Poza")
+    assert prod.render(cfg, typed, client)["revision"] == 1

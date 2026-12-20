@@ -25,14 +25,19 @@ _PAUSE = re.compile(r"\[pause(?:\s+(\d+(?:\.\d+)?)\s*(ms|s))?\]", re.I)
 _SRT_TIME = re.compile(r"(\d+):(\d\d):(\d\d)[,.](\d{1,3})\s*-->\s*(\d+):(\d\d):(\d\d)[,.](\d{1,3})")
 
 
+def normalize_newlines(text: str) -> str:
+    """Windows (CRLF) and old Mac (CR) line endings become LF, so approval hashes match on every OS."""
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def decode(raw: bytes) -> str:
-    """UTF-8, UTF-16 (with BOM) or Windows-1252, as Windows tools save them."""
+    """UTF-8, UTF-16 (with BOM) or Windows-1252, as Windows tools save them; LF line endings."""
     if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
-        return raw.decode("utf-16")
+        return normalize_newlines(raw.decode("utf-16"))
     try:
-        return raw.decode("utf-8-sig")
+        return normalize_newlines(raw.decode("utf-8-sig"))
     except UnicodeDecodeError:
-        return raw.decode("cp1252", errors="replace")
+        return normalize_newlines(raw.decode("cp1252", errors="replace"))
 
 
 def read_file(path: Path) -> tuple[str, str]:
