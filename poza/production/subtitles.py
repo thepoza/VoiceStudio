@@ -173,14 +173,16 @@ def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[s
     match the wrong repetition. A word only fails when it lies wholly outside its cue by more
     than the tolerance, which catches drift without trusting early word starts. When a match
     falls outside but the same word was also recognised inside the cue, that one is used; a
-    lone common word (the, and, but...) outside its cue is a note, since the edge checks
-    already confirm the timing there.
+    lone common word (the, and, but...) outside a side of the cue that meets a pause is a note,
+    since the edge checks already confirm the timing there.
     """
     hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words
            if _norm(w.get("word", ""))]
     problems, notes, matched, total, worst, checked = [], [], 0, 0, 0.0, 0
     outside = lambda h, c: max(0.0, c["start"] - h[2]) + max(0.0, h[1] - c["end"])  # noqa: E731
-    for c in cues:
+    for i, c in enumerate(cues):
+        pause_before = i == 0 or c["start"] - cues[i - 1]["end"] >= 0.1
+        pause_after = i + 1 == len(cues) or cues[i + 1]["start"] - c["end"] >= 0.1
         ref = [_norm(w) for w in c["text"].split() if _norm(w)]
         total += len(ref)
         near = [h for h in hyp if c["start"] - 1.5 <= (h[1] + h[2]) / 2 <= c["end"] + 1.5]
@@ -199,7 +201,10 @@ def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[s
         checked += 1
         bad = [h for h in hits if outside(h, c) > tol]
         miss = max(outside(h, c) for h in hits)
-        if bad and len(bad) == 1 and bad[0][0] in _COMMON:
+        # The edge checks confirm timing only where the cue meets a pause, so a stray common
+        # word is excused only on such a side; at a mid-sentence split it counts.
+        side_ok = bool(bad) and ((bad[0][2] < c["start"] and pause_before) or (bad[0][1] > c["end"] and pause_after))
+        if bad and len(bad) == 1 and bad[0][0] in _COMMON and side_ok:
             notes.append(f"cue {c['index']}: the common word {bad[0][0]!r} was recognised "
                          f"{outside(bad[0], c):.2f} s outside it (ignored)")
             miss = max((outside(h, c) for h in hits if h is not bad[0]), default=0.0)
@@ -217,32 +222,56 @@ def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[s
 def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: int = 48000) -> int:
     """Move each mid-sentence split from its character estimate to where the word really starts.
 
-    Uses the recognised start of the second piece's first word (reliable inside continuous
-    speech), snapped to the quietest 10 ms frame within 80 ms. Returns how many moved.
+    The whole sentence (all its pieces) is aligned to the recognised words near it. A split
+    moves only when the alignment is anchored there: two consecutive script words matched
+    consecutively across the boundary or at the start of the second piece. Otherwise the
+    estimate stays. The new time is the recognised start of the second piece's first word,
+    nudged to the quietest 10 ms frame from 30 ms before to 80 ms after it (never further
+    back, so the end of the previous word isn't clipped). Returns how many splits moved.
     """
     if not words:
         return 0
     hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words
            if _norm(w.get("word", ""))]
     db = _frames_db(audio, sr) if audio is not None else None
-    moved = 0
+    groups, cur = [], [cues[0]] if cues else []
     for prev, c in zip(cues, cues[1:]):
-        if not (c.get("estimated_split") and abs(prev["end"] - c["start"]) < 1e-3):
+        if c.get("estimated_split") and abs(prev["end"] - c["start"]) < 1e-3:
+            cur.append(c)
+        else:
+            groups.append(cur)
+            cur = [c]
+    if cur:
+        groups.append(cur)
+    moved = 0
+    for g in groups:
+        if len(g) < 2:
             continue
-        first = next((_norm(w) for w in c["text"].split() if _norm(w)), "")
-        cands = [h for h in hyp if h[0] == first and abs(h[1] - c["start"]) <= 1.5
-                 and prev["start"] < h[1] < c["end"]]
-        if not cands:
-            continue
-        t = min(cands, key=lambda h: abs(h[1] - c["start"]))[1]
-        if db is not None and db.size:
-            lo, hi = max(0, int((t - 0.08) * 100)), min(db.size, int((t + 0.08) * 100) + 1)
-            if hi > lo:
-                t = (lo + int(np.argmin(db[lo:hi]))) / 100
-        if prev["start"] + 0.2 < t < c["end"] - 0.2:
-            prev["end"] = c["start"] = round(t, 3)
-            c["split_source"] = "recognised"
-            moved += 1
+        ref, first_idx = [], []
+        for c in g:
+            first_idx.append(len(ref))
+            ref += [_norm(w) for w in c["text"].split() if _norm(w)]
+        near = [h for h in hyp if g[0]["start"] - 1.5 <= (h[1] + h[2]) / 2 <= g[-1]["end"] + 1.5]
+        pairs = {}
+        for a, b, size in SequenceMatcher(None, ref, [h[0] for h in near], autojunk=False).get_matching_blocks():
+            for k in range(size):
+                pairs[a + k] = b + k
+        for j in range(1, len(g)):
+            k = first_idx[j]
+            anchored = k in pairs and ((k - 1 in pairs and pairs[k - 1] == pairs[k] - 1)
+                                       or (k + 1 in pairs and pairs[k + 1] == pairs[k] + 1))
+            if not anchored:
+                continue
+            t = near[pairs[k]][1]
+            if db is not None and db.size:
+                lo, hi = max(0, int(round((t - 0.03) * 100))), min(db.size, int(round((t + 0.08) * 100)) + 1)
+                if hi > lo:
+                    t = (lo + int(np.argmin(db[lo:hi]))) / 100
+            prev, c = g[j - 1], g[j]
+            if prev["start"] + 0.2 < t < c["end"] - 0.2:
+                prev["end"] = c["start"] = round(t, 3)
+                c["split_source"] = "recognised"
+                moved += 1
     return moved
 
 

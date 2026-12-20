@@ -351,3 +351,36 @@ def test_mid_sentence_split_moves_to_the_recognised_word_and_lone_common_words_a
     assert abs(cues[1]["start"] - (est + 1.4)) < 0.02 and cues[1]["split_source"] == "recognised"
     after = subtitles.verify(cues, 10.0, subs, words)
     assert after["status"] == "verified", after["problems"]
+
+
+def _split_case(sentence, skip=(), est_shift=0.0):
+    """One sentence split in two; recognised words as spoken, minus any the recogniser skipped."""
+    import subtitles
+    subs = {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "asr_tolerance_s": 0.25}
+    cues = subtitles.build_cues([{"text": sentence, "start": 0.0, "end": len(sentence.split()) * 0.4}], subs)
+    ws = sentence.split()
+    words = [{"word": w, "start": i * 0.4, "end": i * 0.4 + 0.35} for i, w in enumerate(ws) if i not in skip]
+    true_start = ws.index(cues[1]["text"].split()[0]) * 0.4
+    cues[0]["end"] = cues[1]["start"] = true_start + est_shift
+    return subtitles, cues, words, true_start
+
+
+def test_split_is_left_alone_when_the_recognised_words_do_not_anchor_it():
+    # Regression (First Read cue 17/18): the recogniser skipped the words at the split and the
+    # nearest "the" elsewhere pulled the boundary 1.3 s early.
+    sentence = ("Editors replace this text in the Editorial Desk and the layout follows whatever they "
+                "write on the page every single week.")
+    subtitles, cues, words, true_start = _split_case(sentence)
+    k = len(cues[0]["text"].split())
+    subtitles_, cues, words, true_start = _split_case(sentence, skip=set(range(k - 1, k + 3)))
+    est = cues[1]["start"]
+    assert subtitles.refine_splits(cues, words) == 0 and cues[1]["start"] == est
+
+
+def test_split_moves_only_with_an_anchored_match_not_the_nearest_common_word():
+    # Regression (long cue 156/157): "a" matched the "a" of "a hill" instead of "a river".
+    sentence = ("Some names come from local languages and describe a hill or a tree while others "
+                "describe a river crossing that people used.")
+    subtitles, cues, words, true_start = _split_case(sentence, est_shift=0.5)
+    subtitles.refine_splits(cues, words)
+    assert abs(cues[1]["start"] - true_start) < 0.05
