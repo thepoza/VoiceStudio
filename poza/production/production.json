@@ -28,7 +28,7 @@
     "mp3": {"bitrate": "192k"},
     "m4a": {"bitrate": "192k"}
   },
-  "subtitles": {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "asr_tolerance_s": 0.25},
+  "subtitles": {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "hard_max_cps": 30, "min_problem_cue_s": 0.5, "asr_tolerance_s": 0.25},
   "resources": {"min_free_disk_gb": 3.0, "min_free_ram_gb": 1.5, "cpu_threads": 4},
   "speed_estimates": {"supertonic3": 0.58, "kittentts": 0.94},
   "news_content_types": ["news", "political", "civic", "factual"],

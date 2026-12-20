@@ -384,3 +384,28 @@ def test_split_moves_only_with_an_anchored_match_not_the_nearest_common_word():
     subtitles, cues, words, true_start = _split_case(sentence, est_shift=0.5)
     subtitles.refine_splits(cues, words)
     assert abs(cues[1]["start"] - true_start) < 0.05
+
+
+def test_split_is_not_moved_by_a_pair_heard_seconds_apart():
+    # Regression (First Read cue 18): the full-file transcript skipped a sentence, leaving
+    # "desk" at 51.40 and a stray "the" at 54.36 adjacent; they anchored a 2-second move
+    # that left a 0.21 s cue, which the checker then passed.
+    import subtitles
+    subs = {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "hard_max_cps": 30,
+            "min_problem_cue_s": 0.5, "asr_tolerance_s": 0.25}
+    cues = [{"index": 1, "text": "Editors replace this text in the Editorial Desk", "lines": ["x"],
+             "start": 49.0, "end": 52.30, "estimated_split": True},
+            {"index": 2, "text": "the layout follows whatever they write.", "lines": ["x"],
+             "start": 52.30, "end": 54.607, "estimated_split": True}]
+    words = [{"word": w, "start": 49.0 + i * 0.3, "end": 49.25 + i * 0.3}
+             for i, w in enumerate("Editors replace this text in the Editorial".split())]
+    words += [{"word": "desk", "start": 51.20, "end": 51.40}, {"word": "the", "start": 54.36, "end": 54.45},
+              {"word": "a", "start": 55.00, "end": 55.1}]
+    assert subtitles.refine_splits(cues, words, min_cue_s=0.8, max_rate_cps=30) == 0
+    assert cues[1]["start"] == 52.30
+    # And a cue squeezed that short, or with its words missing, is a problem, not a note.
+    squeezed = [dict(cues[0], end=54.40), dict(cues[1], start=54.40)]
+    result = subtitles.verify(squeezed, 56.0, subs, words)
+    assert result["status"] == "unverified"
+    assert any("can't be right" in p for p in result["problems"])
+    assert any("recognised inside it" in p for p in subtitles.verify(cues, 56.0, subs, words)["problems"])

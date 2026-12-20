@@ -467,7 +467,8 @@ def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> d
             asr_error = getattr(client, "words_error", "")
         except Exception as e:
             words, asr_error = None, f"transcription failed: {e}"[:200]
-    subtitles.refine_splits(cues, words, mastered, audio.RATE)
+    subtitles.refine_splits(cues, words, mastered, audio.RATE, min_cue_s=cfg["subtitles"]["min_cue_s"],
+                            max_rate_cps=cfg["subtitles"]["hard_max_cps"])
     check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error, audio=mastered, sr=audio.RATE)
     if "srt" in state["exports"]:
         write_bytes(mdir / f"{base}.srt", subtitles.to_srt(cues).encode("utf-8"), create_only=True)
@@ -545,7 +546,8 @@ def recheck_subtitles(cfg: dict, folder: Path, client) -> dict:
     wav_path = folder / meta["files"]["wav"]
     master_audio, sr = sf.read(wav_path, dtype="float32")
     words = client.words(wav_path.read_bytes())
-    subtitles.refine_splits(cues, words, master_audio, sr)
+    subtitles.refine_splits(cues, words, master_audio, sr, min_cue_s=cfg["subtitles"]["min_cue_s"],
+                            max_rate_cps=cfg["subtitles"]["hard_max_cps"])
     check = subtitles.verify(cues, len(master_audio) / sr, cfg["subtitles"], words,
                              getattr(client, "words_error", ""), audio=master_audio, sr=sr)
     stamp = now_iso().replace(":", "")[:17]

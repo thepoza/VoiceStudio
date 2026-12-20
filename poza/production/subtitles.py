@@ -196,6 +196,10 @@ def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[s
                     h = inside[0] if inside else h
                 hits.append(h)
         matched += len(hits)
+        inside_share = sum(outside(h, c) <= tol for h in hits) / max(len(ref), 1)
+        if len(ref) >= 4 and inside_share < 0.5:
+            problems.append(f"cue {c['index']}: only {inside_share:.0%} of its words were recognised "
+                            "inside it")
         if not hits:
             continue
         checked += 1
@@ -219,7 +223,8 @@ def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[s
                              "worst_word_outside_s": round(worst, 3)}
 
 
-def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: int = 48000) -> int:
+def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: int = 48000, *,
+                  min_cue_s: float = 0.8, max_rate_cps: float = 30.0, max_word_gap_s: float = 0.6) -> int:
     """Move each mid-sentence split from its character estimate to where the word really starts.
 
     The whole sentence (all its pieces) is aligned to the recognised words near it. A split
@@ -258,9 +263,12 @@ def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: in
                 pairs[a + k] = b + k
         for j in range(1, len(g)):
             k = first_idx[j]
-            anchored = k in pairs and ((k - 1 in pairs and pairs[k - 1] == pairs[k] - 1)
-                                       or (k + 1 in pairs and pairs[k + 1] == pairs[k] + 1))
-            if not anchored:
+            def tight(x, y):  # consecutive script words heard consecutively AND close in time
+                return (x in pairs and y in pairs and pairs[y] == pairs[x] + 1
+                        and near[pairs[y]][1] - near[pairs[x]][2] <= max_word_gap_s)
+
+            # A recogniser that skipped a passage leaves neighbours seconds apart; those don't anchor.
+            if not (tight(k - 1, k) or tight(k, k + 1)):
                 continue
             t = near[pairs[k]][1]
             if db is not None and db.size:
@@ -268,6 +276,11 @@ def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: in
                 if hi > lo:
                     t = (lo + int(np.argmin(db[lo:hi]))) / 100
             prev, c = g[j - 1], g[j]
+            # Never leave a piece too short to read or faster than anyone speaks.
+            if (t - prev["start"] < min_cue_s or c["end"] - t < min_cue_s
+                    or len(prev["text"]) / (t - prev["start"]) > max_rate_cps
+                    or len(c["text"]) / (c["end"] - t) > max_rate_cps):
+                continue
             if prev["start"] + 0.2 < t < c["end"] - 0.2:
                 prev["end"] = c["start"] = round(t, 3)
                 c["split_source"] = "recognised"
@@ -289,8 +302,12 @@ def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] 
             problems.append(f"cue {c['index']} ends after the audio")
         if any(len(line) > cfg_subs["max_line_chars"] for line in c["lines"]) or len(c["lines"]) > cfg_subs["max_lines"]:
             problems.append(f"cue {c['index']} is too long to read")
-        cps = len(c["text"]) / max(c["end"] - c["start"], 1e-3)
-        if cps > cfg_subs["max_cps"]:
+        dur = c["end"] - c["start"]
+        cps = len(c["text"]) / max(dur, 1e-3)
+        if cps > cfg_subs.get("hard_max_cps", 30) or (dur < cfg_subs.get("min_problem_cue_s", 0.5) and not c.get("held")):
+            problems.append(f"cue {c['index']} is on screen {dur:.2f} s for {len(c['text'])} characters; "
+                            "its timing can't be right")
+        elif cps > cfg_subs["max_cps"]:
             notes.append(f"cue {c['index']} reads fast ({cps:.0f} characters per second)")
         prev_end = c["end"]
 
