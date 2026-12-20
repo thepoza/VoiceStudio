@@ -15,7 +15,7 @@ import soundfile as sf
 
 from common import ProductionError
 
-START_HINT = ("VoiceStudio is not running. Start it with poza/voice-library/start-backend.sh "
+START_HINT = ("VoiceStudio is not running. Start it with poza/production/start-backend.sh "
               "(Git Bash), wait until it says it is ready, then try again.")
 
 
