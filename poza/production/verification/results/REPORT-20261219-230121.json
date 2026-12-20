@@ -1,0 +1,495 @@
+{
+  "started_at": "2026-12-19T22:43:43-06:00",
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "cores": 4,
+    "threads": 8,
+    "ram_gb": 15.9,
+    "os": "Windows-10-10.0.19045-SP0",
+    "free_disk_gb_before": 18.3,
+    "free_disk_gb_after": 17.7
+  },
+  "health": {
+    "status": "ok",
+    "device": "cpu",
+    "engine": "kittentts",
+    "version": "0.6.2-beta.1"
+  },
+  "cases": [
+    {
+      "case": "short",
+      "brand": "soccer-attitude",
+      "engine": "supertonic3",
+      "voice": "M1",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\soccer-attitude\\phase3-verification\\2026-12-19\\short-soccer-attitude-v5",
+      "words": 53,
+      "sections": 1,
+      "audio_s": 15.8,
+      "wall_s": 25.4,
+      "rtf": 1.611,
+      "estimated_work_s": 26.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -14.2,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 1.7,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -14.4,
+          "true_peak_dbtp": -2.2,
+          "loudness_range_lu": 1.7,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -14.2,
+          "true_peak_dbtp": -1.8,
+          "loudness_range_lu": 1.7,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 7,
+        "problems": [],
+        "notes": [
+          "cue 4 reads fast (22 characters per second)",
+          "cue 5 reads fast (23 characters per second)",
+          "cue 7 reads fast (24 characters per second)"
+        ],
+        "asr": {
+          "ran": true,
+          "word_match": 0.887,
+          "cues_checked": 7,
+          "worst_offset_s": 0.012,
+          "tolerance_s": 0.25,
+          "off": []
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 3048,
+        "tool_peak_mb": 67,
+        "min_free_ram_mb": 4256,
+        "cpu_avg_pct": 74,
+        "backend_found": true
+      },
+      "length_note": "16 s is outside the 60-second YouTube Short range of 45-60 s."
+    },
+    {
+      "case": "short",
+      "brand": "soccer-attitude",
+      "engine": "kittentts",
+      "voice": "expr-voice-5-m",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\soccer-attitude\\phase3-verification\\2026-12-19\\short-soccer-attitude-fallback-v3",
+      "words": 53,
+      "sections": 1,
+      "audio_s": 21.2,
+      "wall_s": 40.3,
+      "rtf": 1.901,
+      "estimated_work_s": 36.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -14.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.1,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -14.3,
+          "true_peak_dbtp": -2.3,
+          "loudness_range_lu": 2.1,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -14.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.1,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 7,
+        "problems": [],
+        "notes": [],
+        "asr": {
+          "ran": true,
+          "word_match": 0.887,
+          "cues_checked": 7,
+          "worst_offset_s": 0.0,
+          "tolerance_s": 0.25,
+          "off": []
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 2529,
+        "tool_peak_mb": 67,
+        "min_free_ram_mb": 4257,
+        "cpu_avg_pct": 63,
+        "backend_found": true
+      },
+      "length_note": "21 s is outside the 60-second YouTube Short range of 45-60 s."
+    },
+    {
+      "case": "medium",
+      "brand": "ascend",
+      "engine": "supertonic3",
+      "voice": "M5",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\ascend\\phase3-verification\\2026-12-19\\medium-ascend-v3",
+      "words": 310,
+      "sections": 4,
+      "audio_s": 115.3,
+      "wall_s": 126.6,
+      "rtf": 1.098,
+      "estimated_work_s": 173.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -16.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 3.8,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -16.4,
+          "true_peak_dbtp": -2.2,
+          "loudness_range_lu": 3.8,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -16.1,
+          "true_peak_dbtp": -1.9,
+          "loudness_range_lu": 3.8,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": false,
+        "status": "unverified",
+        "reason": "cue 1 is 0.30 s off the recognised speech; cue 11 is 0.47 s off the recognised speech; cue 12 is 0.36 s off the recognised speech; cue 22 is 0.35 s off the recognised speech; cue 26 is 0.33 s off the recognised speech; cue 28 is 0.44 s off the recognised speech; cue 31 is 0.41 s off the recognised speech; cue 36 is 0.39 s off the recognised speech",
+        "cues": 36,
+        "problems": [
+          "cue 1 is 0.30 s off the recognised speech",
+          "cue 11 is 0.47 s off the recognised speech",
+          "cue 12 is 0.36 s off the recognised speech",
+          "cue 22 is 0.35 s off the recognised speech",
+          "cue 26 is 0.33 s off the recognised speech",
+          "cue 28 is 0.44 s off the recognised speech",
+          "cue 31 is 0.41 s off the recognised speech",
+          "cue 36 is 0.39 s off the recognised speech"
+        ],
+        "notes": [],
+        "asr": {
+          "ran": true,
+          "word_match": 0.99,
+          "cues_checked": 36,
+          "worst_offset_s": 0.47,
+          "tolerance_s": 0.25,
+          "off": [
+            "cue 1 is 0.30 s off the recognised speech",
+            "cue 11 is 0.47 s off the recognised speech",
+            "cue 12 is 0.36 s off the recognised speech",
+            "cue 22 is 0.35 s off the recognised speech",
+            "cue 26 is 0.33 s off the recognised speech",
+            "cue 28 is 0.44 s off the recognised speech",
+            "cue 31 is 0.41 s off the recognised speech",
+            "cue 36 is 0.39 s off the recognised speech"
+          ]
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 3329,
+        "tool_peak_mb": 160,
+        "min_free_ram_mb": 3810,
+        "cpu_avg_pct": 72,
+        "backend_found": true
+      },
+      "length_note": "115 s is outside the 3 to 5 minute explainer range of 180-300 s."
+    },
+    {
+      "case": "long",
+      "brand": "liberia-unchained",
+      "engine": "supertonic3",
+      "voice": "M3",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\liberia-unchained\\phase3-verification\\2026-12-19\\long-liberia-unchained-v3",
+      "words": 1596,
+      "sections": 8,
+      "audio_s": 480.8,
+      "wall_s": 500.3,
+      "rtf": 1.041,
+      "estimated_work_s": 747.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -16.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.3,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -16.4,
+          "true_peak_dbtp": -2.2,
+          "loudness_range_lu": 2.3,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -16.1,
+          "true_peak_dbtp": -1.1,
+          "loudness_range_lu": 2.3,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": false,
+        "status": "unverified",
+        "reason": "cue 1 is 0.30 s off the recognised speech; cue 4 is 0.57 s off the recognised speech; cue 11 is 0.46 s off the recognised speech; cue 13 is 0.27 s off the recognised speech; cue 14 is 0.35 s off the recognised speech; cue 19 is 0.29 s off the recognised speech; cue 23 is 0.36 s off the recognised speech; cue 24 is 0.25 s off the recognised speech; cue 37 is 0.31 s off the recognised speech; cue 44 is 0.25 s off the recognised speech; cue 49 is 0.41 s off the recognised speech; cue 51 is 0.41 s off the recognised speech; cue 53 is 0.40 s off the recognised speech; cue 54 is 0.38 s off the recognised speech; cue 59 is 0.27 s off the recognised speech; cue 63 is 0.32 s off the recognised speech; cue 69 is 0.28 s off the recognised speech; cue 73 is 0.32 s off the recognised speech; cue 77 is 0.27 s off the recognised speech; cue 84 is 0.33 s off the recognised speech; cue 89 is 0.42 s off the recognised speech; cue 90 is 119.89 s off the recognised speech; cue 91 is 119.99 s off the recognised speech; cue 92 is 119.94 s off the recognised speech; cue 93 is 119.56 s off the recognised speech; cue 94 is 119.79 s off the recognised speech; cue 95 is 120.00 s off the recognised speech; cue 96 is 120.26 s off the recognised speech; cue 97 is 120.14 s off the recognised speech; cue 98 is 120.18 s off the recognised speech; cue 99 is 120.09 s off the recognised speech; cue 100 is 119.82 s off the recognised speech; cue 101 is 119.92 s off the recognised speech; cue 102 is 119.64 s off the recognised speech; cue 103 is 120.06 s off the recognised speech; cue 104 is 119.63 s off the recognised speech; cue 105 is 120.02 s off the recognised speech; cue 106 is 120.43 s off the recognised speech; cue 107 is 119.97 s off the recognised speech; cue 108 is 120.01 s off the recognised speech; cue 109 is 120.55 s off the recognised speech; cue 110 is 120.35 s off the recognised speech; cue 111 is 120.23 s off the recognised speech; cue 112 is 120.21 s off the recognised speech; cue 113 is 120.27 s off the recognised speech; cue 114 is 120.01 s off the recognised speech; cue 115 is 120.21 s off the recognised speech; cue 116 is 119.99 s off the recognised speech; cue 117 is 120.31 s off the recognised speech; cue 118 is 120.20 s off the recognised speech; cue 119 is 120.32 s off the recognised speech; cue 120 is 120.11 s off the recognised speech",
+        "cues": 160,
+        "problems": [
+          "cue 1 is 0.30 s off the recognised speech",
+          "cue 4 is 0.57 s off the recognised speech",
+          "cue 11 is 0.46 s off the recognised speech",
+          "cue 13 is 0.27 s off the recognised speech",
+          "cue 14 is 0.35 s off the recognised speech",
+          "cue 19 is 0.29 s off the recognised speech",
+          "cue 23 is 0.36 s off the recognised speech",
+          "cue 24 is 0.25 s off the recognised speech",
+          "cue 37 is 0.31 s off the recognised speech",
+          "cue 44 is 0.25 s off the recognised speech",
+          "cue 49 is 0.41 s off the recognised speech",
+          "cue 51 is 0.41 s off the recognised speech",
+          "cue 53 is 0.40 s off the recognised speech",
+          "cue 54 is 0.38 s off the recognised speech",
+          "cue 59 is 0.27 s off the recognised speech",
+          "cue 63 is 0.32 s off the recognised speech",
+          "cue 69 is 0.28 s off the recognised speech",
+          "cue 73 is 0.32 s off the recognised speech",
+          "cue 77 is 0.27 s off the recognised speech",
+          "cue 84 is 0.33 s off the recognised speech",
+          "cue 89 is 0.42 s off the recognised speech",
+          "cue 90 is 119.89 s off the recognised speech",
+          "cue 91 is 119.99 s off the recognised speech",
+          "cue 92 is 119.94 s off the recognised speech",
+          "cue 93 is 119.56 s off the recognised speech",
+          "cue 94 is 119.79 s off the recognised speech",
+          "cue 95 is 120.00 s off the recognised speech",
+          "cue 96 is 120.26 s off the recognised speech",
+          "cue 97 is 120.14 s off the recognised speech",
+          "cue 98 is 120.18 s off the recognised speech",
+          "cue 99 is 120.09 s off the recognised speech",
+          "cue 100 is 119.82 s off the recognised speech",
+          "cue 101 is 119.92 s off the recognised speech",
+          "cue 102 is 119.64 s off the recognised speech",
+          "cue 103 is 120.06 s off the recognised speech",
+          "cue 104 is 119.63 s off the recognised speech",
+          "cue 105 is 120.02 s off the recognised speech",
+          "cue 106 is 120.43 s off the recognised speech",
+          "cue 107 is 119.97 s off the recognised speech",
+          "cue 108 is 120.01 s off the recognised speech",
+          "cue 109 is 120.55 s off the recognised speech",
+          "cue 110 is 120.35 s off the recognised speech",
+          "cue 111 is 120.23 s off the recognised speech",
+          "cue 112 is 120.21 s off the recognised speech",
+          "cue 113 is 120.27 s off the recognised speech",
+          "cue 114 is 120.01 s off the recognised speech",
+          "cue 115 is 120.21 s off the recognised speech",
+          "cue 116 is 119.99 s off the recognised speech",
+          "cue 117 is 120.31 s off the recognised speech",
+          "cue 118 is 120.20 s off the recognised speech",
+          "cue 119 is 120.32 s off the recognised speech",
+          "cue 120 is 120.11 s off the recognised speech"
+        ],
+        "notes": [
+          "cue 1 reads fast (23 characters per second)",
+          "cue 2 reads fast (22 characters per second)",
+          "cue 14 reads fast (22 characters per second)",
+          "cue 15 reads fast (22 characters per second)",
+          "cue 18 reads fast (24 characters per second)",
+          "cue 19 reads fast (24 characters per second)",
+          "cue 20 reads fast (21 characters per second)",
+          "cue 21 reads fast (23 characters per second)",
+          "cue 28 reads fast (22 characters per second)",
+          "cue 32 reads fast (21 characters per second)",
+          "cue 39 reads fast (21 characters per second)",
+          "cue 41 reads fast (22 characters per second)",
+          "cue 42 reads fast (22 characters per second)",
+          "cue 54 reads fast (21 characters per second)",
+          "cue 55 reads fast (21 characters per second)",
+          "cue 56 reads fast (21 characters per second)",
+          "cue 58 reads fast (24 characters per second)",
+          "cue 59 reads fast (23 characters per second)",
+          "cue 60 reads fast (22 characters per second)",
+          "cue 61 reads fast (23 characters per second)",
+          "cue 68 reads fast (22 characters per second)",
+          "cue 72 reads fast (21 characters per second)",
+          "cue 94 reads fast (22 characters per second)",
+          "cue 95 reads fast (22 characters per second)",
+          "cue 96 reads fast (21 characters per second)",
+          "cue 97 reads fast (21 characters per second)",
+          "cue 98 reads fast (23 characters per second)",
+          "cue 99 reads fast (24 characters per second)",
+          "cue 101 reads fast (23 characters per second)",
+          "cue 108 reads fast (22 characters per second)",
+          "cue 112 reads fast (22 characters per second)",
+          "cue 120 reads fast (21 characters per second)",
+          "cue 134 reads fast (21 characters per second)",
+          "cue 135 reads fast (21 characters per second)",
+          "cue 138 reads fast (25 characters per second)",
+          "cue 139 reads fast (24 characters per second)",
+          "cue 140 reads fast (22 characters per second)",
+          "cue 141 reads fast (22 characters per second)",
+          "cue 148 reads fast (22 characters per second)",
+          "cue 152 reads fast (22 characters per second)",
+          "cue 160 reads fast (21 characters per second)"
+        ],
+        "asr": {
+          "ran": true,
+          "word_match": 0.727,
+          "cues_checked": 120,
+          "worst_offset_s": 120.545,
+          "tolerance_s": 0.25,
+          "off": [
+            "cue 1 is 0.30 s off the recognised speech",
+            "cue 4 is 0.57 s off the recognised speech",
+            "cue 11 is 0.46 s off the recognised speech",
+            "cue 13 is 0.27 s off the recognised speech",
+            "cue 14 is 0.35 s off the recognised speech",
+            "cue 19 is 0.29 s off the recognised speech",
+            "cue 23 is 0.36 s off the recognised speech",
+            "cue 24 is 0.25 s off the recognised speech",
+            "cue 37 is 0.31 s off the recognised speech",
+            "cue 44 is 0.25 s off the recognised speech",
+            "cue 49 is 0.41 s off the recognised speech",
+            "cue 51 is 0.41 s off the recognised speech",
+            "cue 53 is 0.40 s off the recognised speech",
+            "cue 54 is 0.38 s off the recognised speech",
+            "cue 59 is 0.27 s off the recognised speech",
+            "cue 63 is 0.32 s off the recognised speech",
+            "cue 69 is 0.28 s off the recognised speech",
+            "cue 73 is 0.32 s off the recognised speech",
+            "cue 77 is 0.27 s off the recognised speech",
+            "cue 84 is 0.33 s off the recognised speech",
+            "cue 89 is 0.42 s off the recognised speech",
+            "cue 90 is 119.89 s off the recognised speech",
+            "cue 91 is 119.99 s off the recognised speech",
+            "cue 92 is 119.94 s off the recognised speech",
+            "cue 93 is 119.56 s off the recognised speech",
+            "cue 94 is 119.79 s off the recognised speech",
+            "cue 95 is 120.00 s off the recognised speech",
+            "cue 96 is 120.26 s off the recognised speech",
+            "cue 97 is 120.14 s off the recognised speech",
+            "cue 98 is 120.18 s off the recognised speech",
+            "cue 99 is 120.09 s off the recognised speech",
+            "cue 100 is 119.82 s off the recognised speech",
+            "cue 101 is 119.92 s off the recognised speech",
+            "cue 102 is 119.64 s off the recognised speech",
+            "cue 103 is 120.06 s off the recognised speech",
+            "cue 104 is 119.63 s off the recognised speech",
+            "cue 105 is 120.02 s off the recognised speech",
+            "cue 106 is 120.43 s off the recognised speech",
+            "cue 107 is 119.97 s off the recognised speech",
+            "cue 108 is 120.01 s off the recognised speech",
+            "cue 109 is 120.55 s off the recognised speech",
+            "cue 110 is 120.35 s off the recognised speech",
+            "cue 111 is 120.23 s off the recognised speech",
+            "cue 112 is 120.21 s off the recognised speech",
+            "cue 113 is 120.27 s off the recognised speech",
+            "cue 114 is 120.01 s off the recognised speech",
+            "cue 115 is 120.21 s off the recognised speech",
+            "cue 116 is 119.99 s off the recognised speech",
+            "cue 117 is 120.31 s off the recognised speech",
+            "cue 118 is 120.20 s off the recognised speech",
+            "cue 119 is 120.32 s off the recognised speech",
+            "cue 120 is 120.11 s off the recognised speech"
+          ]
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 4109,
+        "tool_peak_mb": 497,
+        "min_free_ram_mb": 2833,
+        "cpu_avg_pct": 71,
+        "backend_found": true
+      },
+      "length_note": "481 s is outside the 10 to 20 minute documentary or devotional range of 600-1200 s."
+    }
+  ],
+  "recovery": [
+    {
+      "check": "cancel then resume",
+      "passed": true,
+      "detail": "cancelled with 0 section(s) done, resumed to revision 1"
+    },
+    {
+      "check": "pause then resume",
+      "passed": true,
+      "detail": "paused after section 1, resumed to completion"
+    },
+    {
+      "check": "regenerate one section",
+      "passed": true,
+      "detail": "section 2 regenerated in 42 s; revision 2 written, revision 1 unchanged"
+    },
+    {
+      "check": "VoiceStudio stopped",
+      "passed": true,
+      "detail": "VoiceStudio is not running. Start it with poza/voice-library/start-backend.sh (Git Bash), wait until it says it is ready, then try again."
+    },
+    {
+      "check": "non-commercial model blocked",
+      "passed": true,
+      "detail": "Engine 'omnivoice' (CC-BY-NC (non-commercial weights)) is not cleared for commercial use: Non-commercial. Never used for POZA productions.."
+    },
+    {
+      "check": "draft and news gates",
+      "passed": true,
+      "detail": [
+        "This script is a DRAFT waiting for approval. Approve it before generating audio.",
+        "This is civic content. Record its editorial verification (who verified it and the sources) before production."
+      ]
+    },
+    {
+      "check": "disk floor",
+      "passed": true,
+      "detail": "Only 19.0 GB free on the output drive (minimum 1000000 GB). Free some space, then retry."
+    }
+  ],
+  "finished_at": "2026-12-19T23:01:21-06:00"
+}
