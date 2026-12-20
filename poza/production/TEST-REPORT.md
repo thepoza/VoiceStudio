@@ -90,6 +90,10 @@ pass (0.3 s mostly missed, 0.6 s partly caught, 1.0 s mostly caught).
 - Batch runs of many scripts were tested in unit tests only, not at volume on the PC.
 - No GPU acceleration (the GTX 1050 is too small for these engines).
 
+## Open items
+
+See `OPEN-ITEMS.md`: the subtitle mid-sentence limit and the Smart Fit dubbing bug stay open.
+
 ## Disk
 
 About 1.8 GB of test audio is in `09-OUTPUT\audio`; about 18 GB free on C:. Nothing was deleted.
