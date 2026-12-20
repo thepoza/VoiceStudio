@@ -1,0 +1,425 @@
+{
+  "started_at": "2026-12-19T23:37:58-06:00",
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "cores": 4,
+    "threads": 8,
+    "ram_gb": 15.9,
+    "os": "Windows-10-10.0.19045-SP0",
+    "free_disk_gb_before": 17.7,
+    "free_disk_gb_after": 17.4
+  },
+  "health": {
+    "status": "ok",
+    "device": "cpu",
+    "engine": "kittentts",
+    "version": "0.6.2-beta.1"
+  },
+  "cases": [
+    {
+      "case": "short",
+      "brand": "soccer-attitude",
+      "engine": "supertonic3",
+      "voice": "M1",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\soccer-attitude\\phase3-verification\\2026-12-19\\short-soccer-attitude-v7",
+      "words": 53,
+      "sections": 1,
+      "audio_s": 15.9,
+      "wall_s": 23.5,
+      "rtf": 1.477,
+      "estimated_work_s": 19.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -14.2,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 1.7,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -14.5,
+          "true_peak_dbtp": -2.2,
+          "loudness_range_lu": 1.7,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -14.3,
+          "true_peak_dbtp": -1.9,
+          "loudness_range_lu": 1.7,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 7,
+        "problems": [],
+        "notes": [
+          "cue 3 reads fast (21 characters per second)",
+          "cue 4 reads fast (21 characters per second)",
+          "cue 5 reads fast (23 characters per second)",
+          "cue 7 reads fast (24 characters per second)"
+        ],
+        "edges": {
+          "ran": true,
+          "starts_checked": 7,
+          "worst_start_s": 0.032,
+          "ends_checked": 7,
+          "worst_end_overrun_s": 0.0
+        },
+        "asr": {
+          "ran": true,
+          "word_match": 0.906,
+          "cues_checked": 7,
+          "worst_word_outside_s": 0.0,
+          "tolerance_s": 0.25
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 2596,
+        "tool_peak_mb": 69,
+        "min_free_ram_mb": 3807,
+        "cpu_avg_pct": 54,
+        "backend_found": true
+      },
+      "length_note": "16 s is outside the 60-second YouTube Short range of 45-60 s."
+    },
+    {
+      "case": "short",
+      "brand": "soccer-attitude",
+      "engine": "kittentts",
+      "voice": "expr-voice-5-m",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\soccer-attitude\\phase3-verification\\2026-12-19\\short-soccer-attitude-fallback-v5",
+      "words": 53,
+      "sections": 1,
+      "audio_s": 21.2,
+      "wall_s": 32.5,
+      "rtf": 1.533,
+      "estimated_work_s": 36.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -14.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.1,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -14.4,
+          "true_peak_dbtp": -2.3,
+          "loudness_range_lu": 2.1,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -14.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.1,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 7,
+        "problems": [],
+        "notes": [],
+        "edges": {
+          "ran": true,
+          "starts_checked": 7,
+          "worst_start_s": 0.049,
+          "ends_checked": 7,
+          "worst_end_overrun_s": 0.0
+        },
+        "asr": {
+          "ran": true,
+          "word_match": 0.868,
+          "cues_checked": 7,
+          "worst_word_outside_s": 0.0,
+          "tolerance_s": 0.25
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 2224,
+        "tool_peak_mb": 73,
+        "min_free_ram_mb": 3967,
+        "cpu_avg_pct": 51,
+        "backend_found": true
+      },
+      "length_note": "21 s is outside the 60-second YouTube Short range of 45-60 s."
+    },
+    {
+      "case": "medium",
+      "brand": "ascend",
+      "engine": "supertonic3",
+      "voice": "M5",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\ascend\\phase3-verification\\2026-12-19\\medium-ascend-v4",
+      "words": 310,
+      "sections": 4,
+      "audio_s": 116.1,
+      "wall_s": 103.5,
+      "rtf": 0.892,
+      "estimated_work_s": 127.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -16.2,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 3.4,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -16.4,
+          "true_peak_dbtp": -2.2,
+          "loudness_range_lu": 3.4,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -16.2,
+          "true_peak_dbtp": -1.8,
+          "loudness_range_lu": 3.4,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 36,
+        "problems": [],
+        "notes": [],
+        "edges": {
+          "ran": true,
+          "starts_checked": 32,
+          "worst_start_s": 0.04,
+          "ends_checked": 29,
+          "worst_end_overrun_s": 0.0
+        },
+        "asr": {
+          "ran": true,
+          "word_match": 0.99,
+          "cues_checked": 36,
+          "worst_word_outside_s": 0.0,
+          "tolerance_s": 0.25
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 3302,
+        "tool_peak_mb": 163,
+        "min_free_ram_mb": 3422,
+        "cpu_avg_pct": 60,
+        "backend_found": true
+      },
+      "length_note": "116 s is outside the 3 to 5 minute explainer range of 180-300 s."
+    },
+    {
+      "case": "long",
+      "brand": "liberia-unchained",
+      "engine": "supertonic3",
+      "voice": "M3",
+      "folder": "C:\\POZA-DIGITAL\\09-OUTPUT\\audio\\liberia-unchained\\phase3-verification\\2026-12-19\\long-liberia-unchained-v4",
+      "words": 1596,
+      "sections": 8,
+      "audio_s": 479.7,
+      "wall_s": 442.6,
+      "rtf": 0.923,
+      "estimated_work_s": 553.0,
+      "loudness": {
+        "wav": {
+          "integrated_lufs": -16.1,
+          "true_peak_dbtp": -2.0,
+          "loudness_range_lu": 2.4,
+          "in_spec": true
+        },
+        "mp3": {
+          "integrated_lufs": -16.3,
+          "true_peak_dbtp": -2.1,
+          "loudness_range_lu": 2.4,
+          "in_spec": true
+        },
+        "m4a": {
+          "integrated_lufs": -16.1,
+          "true_peak_dbtp": -1.5,
+          "loudness_range_lu": 2.4,
+          "in_spec": true
+        }
+      },
+      "subtitles": {
+        "verified": true,
+        "status": "verified",
+        "reason": "all checks passed",
+        "cues": 160,
+        "problems": [],
+        "notes": [
+          "cue 1 reads fast (22 characters per second)",
+          "cue 3 reads fast (22 characters per second)",
+          "cue 5 reads fast (23 characters per second)",
+          "cue 8 reads fast (23 characters per second)",
+          "cue 10 reads fast (22 characters per second)",
+          "cue 14 reads fast (24 characters per second)",
+          "cue 15 reads fast (22 characters per second)",
+          "cue 18 reads fast (24 characters per second)",
+          "cue 19 reads fast (25 characters per second)",
+          "cue 20 reads fast (22 characters per second)",
+          "cue 21 reads fast (23 characters per second)",
+          "cue 22 reads fast (25 characters per second)",
+          "cue 28 reads fast (22 characters per second)",
+          "cue 32 reads fast (22 characters per second)",
+          "cue 36 reads fast (24 characters per second)",
+          "cue 39 reads fast (21 characters per second)",
+          "cue 41 reads fast (22 characters per second)",
+          "cue 42 reads fast (22 characters per second)",
+          "cue 43 reads fast (22 characters per second)",
+          "cue 45 reads fast (23 characters per second)",
+          "cue 48 reads fast (23 characters per second)",
+          "cue 50 reads fast (23 characters per second)",
+          "cue 52 reads fast (22 characters per second)",
+          "cue 54 reads fast (23 characters per second)",
+          "cue 55 reads fast (22 characters per second)",
+          "cue 56 reads fast (21 characters per second)",
+          "cue 58 reads fast (23 characters per second)",
+          "cue 59 reads fast (26 characters per second)",
+          "cue 60 reads fast (21 characters per second)",
+          "cue 61 reads fast (24 characters per second)",
+          "cue 62 reads fast (25 characters per second)",
+          "cue 68 reads fast (21 characters per second)",
+          "cue 75 reads fast (22 characters per second)",
+          "cue 76 reads fast (22 characters per second)",
+          "cue 82 reads fast (21 characters per second)",
+          "cue 83 reads fast (23 characters per second)",
+          "cue 85 reads fast (21 characters per second)",
+          "cue 88 reads fast (23 characters per second)",
+          "cue 90 reads fast (21 characters per second)",
+          "cue 92 reads fast (22 characters per second)",
+          "cue 94 reads fast (23 characters per second)",
+          "cue 95 reads fast (22 characters per second)",
+          "cue 96 reads fast (22 characters per second)",
+          "cue 97 reads fast (21 characters per second)",
+          "cue 98 reads fast (23 characters per second)",
+          "cue 99 reads fast (26 characters per second)",
+          "cue 101 reads fast (23 characters per second)",
+          "cue 102 reads fast (26 characters per second)",
+          "cue 108 reads fast (22 characters per second)",
+          "cue 110 reads fast (23 characters per second)",
+          "cue 112 reads fast (22 characters per second)",
+          "cue 116 reads fast (22 characters per second)",
+          "cue 121 reads fast (21 characters per second)",
+          "cue 122 reads fast (21 characters per second)",
+          "cue 125 reads fast (21 characters per second)",
+          "cue 128 reads fast (23 characters per second)",
+          "cue 132 reads fast (21 characters per second)",
+          "cue 134 reads fast (24 characters per second)",
+          "cue 135 reads fast (21 characters per second)",
+          "cue 137 reads fast (21 characters per second)",
+          "cue 138 reads fast (25 characters per second)",
+          "cue 139 reads fast (24 characters per second)",
+          "cue 140 reads fast (21 characters per second)",
+          "cue 141 reads fast (23 characters per second)",
+          "cue 142 reads fast (25 characters per second)",
+          "cue 148 reads fast (22 characters per second)",
+          "cue 150 reads fast (21 characters per second)",
+          "cue 152 reads fast (21 characters per second)",
+          "cue 156 reads fast (24 characters per second)",
+          "cue 159 reads fast (21 characters per second)"
+        ],
+        "edges": {
+          "ran": true,
+          "starts_checked": 116,
+          "worst_start_s": 0.038,
+          "ends_checked": 116,
+          "worst_end_overrun_s": 0.0
+        },
+        "asr": {
+          "ran": true,
+          "word_match": 0.969,
+          "cues_checked": 160,
+          "worst_word_outside_s": 0.0,
+          "tolerance_s": 0.25
+        }
+      },
+      "files": [
+        "json",
+        "m4a",
+        "md",
+        "mp3",
+        "srt",
+        "txt",
+        "wav"
+      ],
+      "memory": {
+        "backend_peak_mb": 3805,
+        "tool_peak_mb": 504,
+        "min_free_ram_mb": 2465,
+        "cpu_avg_pct": 62,
+        "backend_found": true
+      },
+      "length_note": "480 s is outside the 10 to 20 minute documentary or devotional range of 600-1200 s."
+    }
+  ],
+  "recovery": [
+    {
+      "check": "cancel then resume",
+      "passed": true,
+      "detail": "cancelled with 0 section(s) done, resumed to revision 1"
+    },
+    {
+      "check": "pause then resume",
+      "passed": true,
+      "detail": "paused after section 1, resumed to completion"
+    },
+    {
+      "check": "regenerate one section",
+      "passed": true,
+      "detail": "section 2 regenerated in 52 s; revision 2 written, revision 1 unchanged"
+    },
+    {
+      "check": "VoiceStudio stopped",
+      "passed": true,
+      "detail": "VoiceStudio is not running. Start it with poza/voice-library/start-backend.sh (Git Bash), wait until it says it is ready, then try again."
+    },
+    {
+      "check": "non-commercial model blocked",
+      "passed": true,
+      "detail": "Engine 'omnivoice' (CC-BY-NC (non-commercial weights)) is not cleared for commercial use: Non-commercial. Never used for POZA productions.."
+    },
+    {
+      "check": "draft and news gates",
+      "passed": true,
+      "detail": [
+        "This script is a DRAFT waiting for approval. Approve it before generating audio.",
+        "This is civic content. Record its editorial verification (who verified it and the sources) before production."
+      ]
+    },
+    {
+      "check": "disk floor",
+      "passed": true,
+      "detail": "Only 18.6 GB free on the output drive (minimum 1000000 GB). Free some space, then retry."
+    }
+  ],
+  "finished_at": "2026-12-19T23:54:30-06:00"
+}
