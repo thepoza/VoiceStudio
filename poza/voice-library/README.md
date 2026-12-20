@@ -14,6 +14,8 @@ Five brand voices, four lengths, and tools that let Claude narrate a script and 
 
 All are stock synthetic voices. None is cloned from a real person by us.
 
+The user approved all five voices on 2026-12-19.
+
 ## Presets
 
 | Id | For | Length |
@@ -58,7 +60,7 @@ the voice engine sees the respelling: your script and the saved `.json` keep the
 |---|---|---|
 | Weah, Wiah | wee-yah | User-approved |
 | Gbarpolu | bye-poo-lu (alternative: buy-poo-lu) | User-approved |
-| Gbarnga | Bahnga | Unverified guess |
+| Gbarnga | Bahnga | User-approved |
 | CRIXWORKS | Crix Works | Unverified guess |
 
 Weah and Wiah are variants of the same name used by different ethnic groups within the same

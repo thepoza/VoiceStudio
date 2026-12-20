@@ -62,7 +62,7 @@
       "say": "bye-poo-lu", "alternatives": ["buy-poo-lu"],
       "status": "user-approved", "approved_on": "2026-12-19"
     },
-    "Gbarnga": { "say": "Bahnga", "status": "unverified" },
+    "Gbarnga": { "say": "Bahnga", "status": "user-approved", "approved_on": "2026-12-19" },
     "CRIXWORKS": { "say": "Crix Works", "status": "unverified" }
   }
 }
