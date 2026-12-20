@@ -467,7 +467,7 @@ def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> d
             asr_error = getattr(client, "words_error", "")
         except Exception as e:
             words, asr_error = None, f"transcription failed: {e}"[:200]
-    check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error)
+    check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error, audio=mastered, sr=audio.RATE)
     if "srt" in state["exports"]:
         write_bytes(mdir / f"{base}.srt", subtitles.to_srt(cues).encode("utf-8"), create_only=True)
         files["srt"] = f"master/{base}.srt"

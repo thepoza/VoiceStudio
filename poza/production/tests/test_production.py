@@ -271,3 +271,48 @@ def test_licence_refusal_from_the_recogniser_is_reported(cfg, tmp_path):
     with Engine("http://x", transport=httpx.MockTransport(handler)) as c:
         out = prod.render(cfg, folder, c)
     assert "403" in out["subtitles"]["reason"] and "model_licence_required" in out["subtitles"]["reason"]
+
+
+def _speech_track(segments, sr=48000):
+    import numpy as np
+    total = max(e for _, e in segments) + 1.0
+    audio = np.zeros(int(total * sr), dtype="float32")
+    for s, e in segments:
+        t = np.arange(int((e - s) * sr)) / sr
+        audio[int(s * sr): int(s * sr) + len(t)] = 0.3 * np.sin(2 * np.pi * 200 * t)
+    return audio
+
+
+def _check_case(shift=0.0, early=0.6):
+    import subtitles
+    subs = {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "asr_tolerance_s": 0.25}
+    passage = ["The river carried salt and cloth.", "Towns grew at the crossings."]
+    timeline, t, segments = [], 0.3, []
+    for _ in range(6):  # the same passage repeated, as in the long verification script
+        for text in passage:
+            d = len(text.split()) * 0.4
+            timeline.append({"text": text, "start": t, "end": t + d})
+            segments.append((t, t + d))
+            t += d + 0.6
+    cues = subtitles.build_cues([{**x, "start": x["start"] + shift, "end": x["end"] + shift} for x in timeline], subs)
+    words = []
+    for x in timeline:  # a small recogniser: right words, but starts placed early inside the pause
+        ws = x["text"].split()
+        step = (x["end"] - x["start"]) / len(ws)
+        for k, w in enumerate(ws):
+            s = x["start"] + k * step
+            words.append({"word": w, "start": s - (early if k == 0 else 0), "end": s + step})
+    audio = _speech_track(segments)
+    return subtitles.verify(cues, len(audio) / 48000, subs, words, audio=audio)
+
+
+def test_checker_accepts_correct_timing_despite_repeats_and_early_word_starts():
+    # Regression: global matching paired cues with the wrong repetition (120 s off) and early
+    # recogniser word starts were read as timing errors, so correct subtitles were flagged.
+    result = _check_case()
+    assert result["status"] == "verified", result["problems"]
+
+
+def test_checker_still_catches_drifted_subtitles():
+    result = _check_case(shift=0.6)
+    assert result["status"] == "unverified" and any("from the speech" in p for p in result["problems"])

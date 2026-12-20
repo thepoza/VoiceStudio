@@ -103,8 +103,8 @@ def recovery(cfg, client) -> list[dict]:
         try:
             detail = fn()
             checks.append({"check": name, "passed": True, "detail": detail})
-        except AssertionError as e:
-            checks.append({"check": name, "passed": False, "detail": str(e)})
+        except Exception as e:  # any failure is a result to report, not a reason to lose the run
+            checks.append({"check": name, "passed": False, "detail": f"{type(e).__name__}: {e}"})
         print(f"  {'PASS' if checks[-1]['passed'] else 'FAIL'} {name}")
 
     script = HERE / "scripts" / "medium-ascend.md"
@@ -209,6 +209,13 @@ def main():
     ap.add_argument("--quick", action="store_true", help="short script only, plus the recovery checks")
     a = ap.parse_args()
     cfg = load_config()
+    out = HERE / "results"
+    out.mkdir(exist_ok=True)
+    path = out / f"REPORT-{time.strftime('%Y%m%d-%H%M%S')}.json"
+
+    def save():  # after every step, so a crash keeps what finished
+        path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+
     results = {"started_at": now_iso(), "machine": {
         "cpu": platform.processor(), "cores": psutil.cpu_count(logical=False), "threads": psutil.cpu_count(),
         "ram_gb": round(psutil.virtual_memory().total / 2**30, 1), "os": platform.platform(),
@@ -223,15 +230,17 @@ def main():
         results["cases"] = []
         for c in cases:
             print(f"{c[0]} / {c[1]}{' (KittenTTS)' if c[5] else ''}")
-            results["cases"].append(run_case(cfg, client, *c[:5], fallback=c[5]))
+            try:
+                results["cases"].append(run_case(cfg, client, *c[:5], fallback=c[5]))
+            except Exception as e:
+                results["cases"].append({"case": c[0], "brand": c[1], "error": f"{type(e).__name__}: {e}"})
+            save()
         print("recovery checks")
         results["recovery"] = recovery(cfg, client)
+        save()
     results["finished_at"] = now_iso()
     results["machine"]["free_disk_gb_after"] = round(psutil.disk_usage(cfg["output_root"][:3]).free / 2**30, 1)
-    out = HERE / "results"
-    out.mkdir(exist_ok=True)
-    path = out / f"REPORT-{time.strftime('%Y%m%d-%H%M%S')}.json"
-    path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+    save()
     print(f"report: {path}")
 
 

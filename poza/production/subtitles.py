@@ -7,14 +7,19 @@ cue is split at word boundaries with time shared by characters.
 
 Verification:
   1. structure: cues in order, no overlaps, inside the audio, readable length/speed;
-  2. speech recognition cross-check: VoiceStudio's transcription route returns
-     word timings for the finished master; every cue's first and last word must
-     land within the tolerance. Without that check the SRT is marked unverified.
+  2. speech edges: where a cue starts or ends at a pause, the master's own level must
+     show speech starting (or stopping) within the tolerance of the cue;
+  3. speech recognition: VoiceStudio's transcription route returns word timings for the
+     master; each cue's words, matched locally, must lie inside the cue. This covers
+     cues that split one sentence, whose boundary is otherwise an estimate.
+  Without the recognition check the SRT is marked unverified.
 """
 from __future__ import annotations
 
 import re
 from difflib import SequenceMatcher
+
+import numpy as np
 
 
 def _wrap(text: str, width: int) -> list[str]:
@@ -91,6 +96,7 @@ def build_cues(timeline: list[dict], cfg_subs: dict) -> list[dict]:
         if c["end"] - c["start"] < cfg_subs["min_cue_s"]:
             limit = cues[i + 1]["start"] if i + 1 < len(cues) else c["start"] + cfg_subs["min_cue_s"]
             c["end"] = round(min(c["start"] + cfg_subs["min_cue_s"], limit), 3)
+            c["held"] = True  # kept on screen past the speech for readability
     for i, c in enumerate(cues, 1):
         c["index"] = i
     return cues
@@ -110,8 +116,87 @@ def _norm(w: str) -> str:
     return re.sub(r"[^a-z0-9]", "", w.lower().replace("\u2019", "'"))
 
 
+def _frames_db(audio, sr: int) -> "np.ndarray":
+    frame = sr // 100  # 10 ms
+    n = len(audio) // frame
+    rms = np.sqrt(np.mean(audio[: n * frame].reshape(n, frame) ** 2, axis=1) + 1e-12)
+    return 20 * np.log10(rms)
+
+
+def _edge_checks(cues: list[dict], audio, sr: int, tol: float) -> tuple[list[str], dict]:
+    """Where a cue starts or ends at a pause, the speech itself must start or stop there.
+
+    Measured on the master's level (10 ms frames), not on recogniser word times, which
+    small Whisper models place up to a second early inside a preceding pause.
+    """
+    db = _frames_db(audio, sr)
+    if db.size == 0:
+        return ["the master is empty"], {}
+    loud = db >= max(-50.0, float(np.percentile(db, 95)) - 30.0)
+    problems, starts, ends = [], [], []
+    for i, c in enumerate(cues):
+        prev_gap = c["start"] - cues[i - 1]["end"] if i else 1.0
+        next_gap = cues[i + 1]["start"] - c["end"] if i + 1 < len(cues) else 1.0
+        if prev_gap >= 0.1:
+            # Search no earlier than the previous cue's end, so its speech isn't mistaken for this one's.
+            earliest = max(0.0, c["start"] - 0.5, cues[i - 1]["end"] if i else 0.0)
+            lo, hi = int(round(earliest * 100)), int((c["start"] + 0.5) * 100)
+            hits = np.nonzero(loud[lo:hi])[0]
+            if hits.size == 0:
+                problems.append(f"cue {c['index']}: no speech near its start")
+            else:
+                d = (lo + hits[0]) / 100 - c["start"]
+                starts.append(abs(d))
+                if abs(d) > tol:
+                    problems.append(f"cue {c['index']} starts {d:+.2f} s from the speech")
+        if next_gap >= 0.1 and not c.get("held"):
+            latest = min(c["end"] + 0.5, cues[i + 1]["start"] if i + 1 < len(cues) else c["end"] + 0.5)
+            lo, hi = int(max(0, c["end"] - 0.5) * 100), int(round(latest * 100))
+            hits = np.nonzero(loud[lo:hi])[0]
+            if hits.size:
+                d = (lo + hits[-1] + 1) / 100 - c["end"]  # speech running past the cue's end
+                ends.append(max(0.0, d))
+                if d > tol:
+                    problems.append(f"cue {c['index']} ends {d:.2f} s before the speech stops")
+    return problems, {"starts_checked": len(starts), "worst_start_s": round(max(starts, default=0.0), 3),
+                      "ends_checked": len(ends), "worst_end_overrun_s": round(max(ends, default=0.0), 3)}
+
+
+def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[str], dict]:
+    """Each cue's words, matched only to recognised words near that cue, must fall inside it.
+
+    Matching is local (within 1.5 s of the cue) so a script that repeats a passage can't
+    match the wrong repetition. A word only fails when it lies wholly outside its cue by more
+    than the tolerance, which catches drift without trusting early word starts.
+    """
+    hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words
+           if _norm(w.get("word", ""))]
+    problems, matched, total, worst, checked = [], 0, 0, 0.0, 0
+    for c in cues:
+        ref = [_norm(w) for w in c["text"].split() if _norm(w)]
+        total += len(ref)
+        near = [h for h in hyp if c["start"] - 1.5 <= (h[1] + h[2]) / 2 <= c["end"] + 1.5]
+        sm = SequenceMatcher(None, ref, [h[0] for h in near], autojunk=False)
+        hits = [near[b + k] for a, b, size in sm.get_matching_blocks() for k in range(size)]
+        matched += len(hits)
+        if not hits:
+            continue
+        checked += 1
+        miss = max(max(0.0, c["start"] - h[2]) + max(0.0, h[1] - c["end"]) for h in hits)
+        worst = max(worst, miss)
+        if miss > tol:
+            problems.append(f"cue {c['index']}: a recognised word lies {miss:.2f} s outside it")
+    coverage = matched / max(total, 1)
+    if coverage < 0.75:
+        problems.append(f"speech recognition matched only {coverage:.0%} of the words, so timing "
+                        "could not be confirmed")
+    return problems, {"word_match": round(coverage, 3), "cues_checked": checked,
+                      "worst_word_outside_s": round(worst, 3)}
+
+
 def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] | None,
-           asr_error: str = "") -> dict:
+           asr_error: str = "", audio=None, sr: int = 48000) -> dict:
+    """Structure, then speech edges from the audio, then recognised words (see module doc)."""
     problems, notes = [], []
     prev_end = 0.0
     for c in cues:
@@ -128,40 +213,22 @@ def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] 
             notes.append(f"cue {c['index']} reads fast ({cps:.0f} characters per second)")
         prev_end = c["end"]
 
+    tol = cfg_subs["asr_tolerance_s"]
+    edges = {"ran": audio is not None}
+    if audio is not None:
+        p, info = _edge_checks(cues, audio, sr, tol)
+        problems += p
+        edges.update(info)
     asr = {"ran": False, "error": asr_error}
     if words:
-        tol = cfg_subs["asr_tolerance_s"]
-        hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words if _norm(w.get("word", ""))]
-        ref = [(_norm(w), c["index"]) for c in cues for w in c["text"].split() if _norm(w)]
-        matcher = SequenceMatcher(None, [r[0] for r in ref], [h[0] for h in hyp], autojunk=False)
-        hit: dict[int, list[tuple[float, float]]] = {}
-        matched = 0
-        for a, b, size in matcher.get_matching_blocks():
-            for k in range(size):
-                matched += 1
-                hit.setdefault(ref[a + k][1], []).append(hyp[b + k][1:])
-        deltas, off = [], []
-        by_index = {c["index"]: c for c in cues}
-        for idx, times in hit.items():
-            c = by_index[idx]
-            # Recognised words sit inside the cue's audio, allowing the tolerance either side.
-            d_start = max(0.0, c["start"] - times[0][0])
-            d_end = max(0.0, times[-1][1] - c["end"])
-            worst = max(d_start, d_end)
-            deltas.append(worst)
-            if worst > tol:
-                off.append(f"cue {idx} is {worst:.2f} s off the recognised speech")
-        coverage = matched / max(len(ref), 1)
-        asr = {"ran": True, "word_match": round(coverage, 3), "cues_checked": len(hit),
-               "worst_offset_s": round(max(deltas, default=0.0), 3), "tolerance_s": tol, "off": off}
-        if coverage < 0.6:
-            problems.append(f"speech recognition matched only {coverage:.0%} of the words, so timing "
-                            "could not be confirmed")
-        problems.extend(off)
+        p, info = _asr_checks(cues, words, tol)
+        problems += p
+        asr = {"ran": True, **info, "tolerance_s": tol}
     verified = not problems and asr["ran"]
     reason = ("all checks passed" if verified else
-              "; ".join(problems) if problems else
+              "; ".join(problems[:6]) + (f" (and {len(problems) - 6} more)" if len(problems) > 6 else "")
+              if problems else
               "speech-recognition cross-check was not available, so timing is unverified"
               + (f" ({asr_error})" if asr_error else ""))
     return {"verified": verified, "status": "verified" if verified else "unverified", "reason": reason,
-            "cues": len(cues), "problems": problems, "notes": notes, "asr": asr}
+            "cues": len(cues), "problems": problems, "notes": notes, "edges": edges, "asr": asr}
