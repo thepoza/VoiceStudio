@@ -467,6 +467,7 @@ def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> d
             asr_error = getattr(client, "words_error", "")
         except Exception as e:
             words, asr_error = None, f"transcription failed: {e}"[:200]
+    subtitles.refine_splits(cues, words, mastered, audio.RATE)
     check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error, audio=mastered, sr=audio.RATE)
     if "srt" in state["exports"]:
         write_bytes(mdir / f"{base}.srt", subtitles.to_srt(cues).encode("utf-8"), create_only=True)
@@ -544,15 +545,19 @@ def recheck_subtitles(cfg: dict, folder: Path, client) -> dict:
     wav_path = folder / meta["files"]["wav"]
     master_audio, sr = sf.read(wav_path, dtype="float32")
     words = client.words(wav_path.read_bytes())
+    subtitles.refine_splits(cues, words, master_audio, sr)
     check = subtitles.verify(cues, len(master_audio) / sr, cfg["subtitles"], words,
                              getattr(client, "words_error", ""), audio=master_audio, sr=sr)
     stamp = now_iso().replace(":", "")[:17]
     out = folder / "master" / f"{Path(meta['files']['wav']).stem}.subtitle-check-{stamp}.json"
     write_json(out, {"revision": meta["revision"], "checked_at": now_iso(), **check}, create_only=True)
+    # The re-timed subtitles go beside the original SRT as a new file; nothing is overwritten.
+    srt_out = out.with_suffix(".srt")
+    write_bytes(srt_out, subtitles.to_srt(cues).encode("utf-8"), create_only=True)
     meta.setdefault("subtitle_rechecks", []).append({"file": str(out.relative_to(folder)), "status": check["status"]})
     save(folder, state)
     return {"folder": str(folder), "revision": meta["revision"], "status": check["status"],
-            "reason": check["reason"], "report": str(out)}
+            "reason": check["reason"], "report": str(out), "srt": str(srt_out)}
 
 
 def find(cfg: dict, *, brand_id: str | None = None, limit: int = 20) -> list[dict]:

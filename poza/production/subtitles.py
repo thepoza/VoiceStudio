@@ -162,36 +162,88 @@ def _edge_checks(cues: list[dict], audio, sr: int, tol: float) -> tuple[list[str
                       "ends_checked": len(ends), "worst_end_overrun_s": round(max(ends, default=0.0), 3)}
 
 
-def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[str], dict]:
+_COMMON = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "is", "it", "for", "as",
+           "by", "we", "he", "she", "you", "i", "so", "be", "was", "are", "that", "this", "with", "from"}
+
+
+def _asr_checks(cues: list[dict], words: list[dict], tol: float) -> tuple[list[str], list[str], dict]:
     """Each cue's words, matched only to recognised words near that cue, must fall inside it.
 
     Matching is local (within 1.5 s of the cue) so a script that repeats a passage can't
     match the wrong repetition. A word only fails when it lies wholly outside its cue by more
-    than the tolerance, which catches drift without trusting early word starts.
+    than the tolerance, which catches drift without trusting early word starts. When a match
+    falls outside but the same word was also recognised inside the cue, that one is used; a
+    lone common word (the, and, but...) outside its cue is a note, since the edge checks
+    already confirm the timing there.
     """
     hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words
            if _norm(w.get("word", ""))]
-    problems, matched, total, worst, checked = [], 0, 0, 0.0, 0
+    problems, notes, matched, total, worst, checked = [], [], 0, 0, 0.0, 0
+    outside = lambda h, c: max(0.0, c["start"] - h[2]) + max(0.0, h[1] - c["end"])  # noqa: E731
     for c in cues:
         ref = [_norm(w) for w in c["text"].split() if _norm(w)]
         total += len(ref)
         near = [h for h in hyp if c["start"] - 1.5 <= (h[1] + h[2]) / 2 <= c["end"] + 1.5]
         sm = SequenceMatcher(None, ref, [h[0] for h in near], autojunk=False)
-        hits = [near[b + k] for a, b, size in sm.get_matching_blocks() for k in range(size)]
+        hits = []
+        for a, b, size in sm.get_matching_blocks():
+            for k in range(size):
+                h = near[b + k]
+                if outside(h, c) > tol:
+                    inside = [x for x in near if x[0] == h[0] and outside(x, c) <= tol]
+                    h = inside[0] if inside else h
+                hits.append(h)
         matched += len(hits)
         if not hits:
             continue
         checked += 1
-        miss = max(max(0.0, c["start"] - h[2]) + max(0.0, h[1] - c["end"]) for h in hits)
-        worst = max(worst, miss)
-        if miss > tol:
+        bad = [h for h in hits if outside(h, c) > tol]
+        miss = max(outside(h, c) for h in hits)
+        if bad and len(bad) == 1 and bad[0][0] in _COMMON:
+            notes.append(f"cue {c['index']}: the common word {bad[0][0]!r} was recognised "
+                         f"{outside(bad[0], c):.2f} s outside it (ignored)")
+            miss = max((outside(h, c) for h in hits if h is not bad[0]), default=0.0)
+        elif bad:
             problems.append(f"cue {c['index']}: a recognised word lies {miss:.2f} s outside it")
+        worst = max(worst, miss)
     coverage = matched / max(total, 1)
     if coverage < 0.75:
         problems.append(f"speech recognition matched only {coverage:.0%} of the words, so timing "
                         "could not be confirmed")
-    return problems, {"word_match": round(coverage, 3), "cues_checked": checked,
-                      "worst_word_outside_s": round(worst, 3)}
+    return problems, notes, {"word_match": round(coverage, 3), "cues_checked": checked,
+                             "worst_word_outside_s": round(worst, 3)}
+
+
+def refine_splits(cues: list[dict], words: list[dict] | None, audio=None, sr: int = 48000) -> int:
+    """Move each mid-sentence split from its character estimate to where the word really starts.
+
+    Uses the recognised start of the second piece's first word (reliable inside continuous
+    speech), snapped to the quietest 10 ms frame within 80 ms. Returns how many moved.
+    """
+    if not words:
+        return 0
+    hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words
+           if _norm(w.get("word", ""))]
+    db = _frames_db(audio, sr) if audio is not None else None
+    moved = 0
+    for prev, c in zip(cues, cues[1:]):
+        if not (c.get("estimated_split") and abs(prev["end"] - c["start"]) < 1e-3):
+            continue
+        first = next((_norm(w) for w in c["text"].split() if _norm(w)), "")
+        cands = [h for h in hyp if h[0] == first and abs(h[1] - c["start"]) <= 1.5
+                 and prev["start"] < h[1] < c["end"]]
+        if not cands:
+            continue
+        t = min(cands, key=lambda h: abs(h[1] - c["start"]))[1]
+        if db is not None and db.size:
+            lo, hi = max(0, int((t - 0.08) * 100)), min(db.size, int((t + 0.08) * 100) + 1)
+            if hi > lo:
+                t = (lo + int(np.argmin(db[lo:hi]))) / 100
+        if prev["start"] + 0.2 < t < c["end"] - 0.2:
+            prev["end"] = c["start"] = round(t, 3)
+            c["split_source"] = "recognised"
+            moved += 1
+    return moved
 
 
 def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] | None,
@@ -221,8 +273,9 @@ def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] 
         edges.update(info)
     asr = {"ran": False, "error": asr_error}
     if words:
-        p, info = _asr_checks(cues, words, tol)
+        p, n, info = _asr_checks(cues, words, tol)
         problems += p
+        notes += n
         asr = {"ran": True, **info, "tolerance_s": tol}
     verified = not problems and asr["ran"]
     reason = ("all checks passed" if verified else

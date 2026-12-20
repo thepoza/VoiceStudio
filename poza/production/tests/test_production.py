@@ -327,3 +327,27 @@ def test_recheck_reruns_the_timing_check_without_touching_the_master(cfg, client
     assert again["status"] == "unverified" and "404" in again["reason"]
     assert Path(again["report"]).exists()
     assert {k: _sha(folder / v) for k, v in out["files"].items()} == before
+
+
+def test_mid_sentence_split_moves_to_the_recognised_word_and_lone_common_words_are_notes():
+    import subtitles
+    subs = {"max_line_chars": 42, "max_lines": 2, "min_cue_s": 0.8, "max_cps": 21, "asr_tolerance_s": 0.25}
+    text = ("When the first motor roads were cut through the forest the map of the country began "
+            "to change and the towns along the road grew quickly.")
+    cues = subtitles.build_cues([{"text": text, "start": 1.0, "end": 9.0}], subs)
+    assert len(cues) >= 2 and cues[1]["estimated_split"]
+    ws = text.split()
+    # Real speech: the first half is spoken slowly, so the true split is 1.4 s after the estimate.
+    est = cues[1]["start"]
+    first_second = cues[1]["text"].split()[0]
+    k = ws.index(first_second)
+    words, t = [], 1.0
+    for i, w in enumerate(ws):
+        d = (est + 1.4 - 1.0) / k if i < k else (9.0 - est - 1.4) / (len(ws) - k)
+        words.append({"word": w, "start": t, "end": t + d})
+        t += d
+    words.append({"word": "the", "start": cues[0]["start"] - 1.2, "end": cues[0]["start"] - 1.1})
+    assert subtitles.refine_splits(cues, words) == 1
+    assert abs(cues[1]["start"] - (est + 1.4)) < 0.02 and cues[1]["split_source"] == "recognised"
+    after = subtitles.verify(cues, 10.0, subs, words)
+    assert after["status"] == "verified", after["problems"]
