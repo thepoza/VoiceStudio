@@ -55,6 +55,7 @@ build, which does not work on this card. The backend then listens on
 |---|---|---|---|
 | REST API | `...\VoiceStudio-dev-data\sample.wav` | 5.21 s, 24 kHz mono WAV | 37.6 s incl. first model download |
 | MCP server | `...\VoiceStudio-dev-data\sample-mcp.wav` | 5.99 s | 7.3 s |
+| Claude Code via MCP | `...\VoiceStudio-dev-data\sample-claude.wav` | 7.74 s | – |
 
 Engine: KittenTTS `kitten-tts-mini-0.8` (78 MB) on CPU. English only, no cloning.
 
@@ -70,6 +71,28 @@ claude mcp add --scope user --transport http voicestudio http://127.0.0.1:3910/m
 The agent skill is upstream's `skills/voicestudio`, copied to
 `%USERPROFILE%\.claude\skills\voicestudio`. The skill's examples use port
 3900; on this PC the dev backend is on 3910.
+
+For Claude to get audio as files instead of inline base64, add before the
+launch command:
+
+```bash
+export OMNIVOICE_MCP_OUTPUT_MODE=files
+export OMNIVOICE_MCP_BASE_PATH='C:\POZA-DIGITAL\VoiceStudio-dev-data\mcp-output'
+```
+
+Verified from Claude Code: `check_health` then `generate_speech` produced
+`...\VoiceStudio-dev-data\sample-claude.wav` (7.74 s, 24 kHz mono, KittenTTS on CPU).
+The app must be running, or Claude Code shows the server as not connected.
+
+Undo (PowerShell):
+
+```powershell
+claude mcp remove voicestudio -s user
+Remove-Item -Recurse "$env:USERPROFILE\.claude\skills\voicestudio"
+```
+
+Claude config backups from setup are in `VoiceStudio-dev-data\backup`; keep
+that folder private (it can hold sign-in details).
 
 ## Test baseline
 
