@@ -6,7 +6,10 @@
       "model": "Supertone/supertonic-3",
       "licence": "OpenRAIL-M",
       "commercial": true,
-      "purposes": ["commercial", "internal-test"],
+      "purposes": [
+        "commercial",
+        "internal-test"
+      ],
       "status": "cleared",
       "reviewed_by": "The Poza",
       "reviewed_on": "2026-12-19",
@@ -18,7 +21,10 @@
       "model": "KittenML/kitten-tts-mini-0.8",
       "licence": "Apache-2.0",
       "commercial": true,
-      "purposes": ["commercial", "internal-test"],
+      "purposes": [
+        "commercial",
+        "internal-test"
+      ],
       "status": "cleared",
       "reviewed_by": "The Poza",
       "reviewed_on": "2026-12-19",
@@ -52,5 +58,14 @@
     }
   },
   "consents": {},
-  "history": []
+  "history": [],
+  "analysis_models": {
+    "Systran/faster-whisper-base.en": {
+      "licence": "MIT",
+      "use": "Speech recognition that listens to finished masters to check subtitle timing. Never creates narration.",
+      "accepted_by": "The Poza",
+      "accepted_on": "2026-12-20",
+      "evidence": "https://huggingface.co/Systran/faster-whisper-base.en"
+    }
+  }
 }
