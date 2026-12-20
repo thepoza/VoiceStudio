@@ -66,6 +66,7 @@ def test_supplied_script_renders_to_tagged_wav_and_mp3_at_target_loudness(cfg, c
     assert meta["disclosure"][0] == disclosure and meta["voice_profile"]["synthetic"] is True
     assert meta["pronunciations_applied"] == {"Weah": "wee-yah"}
     assert meta["subtitles"]["status"] == "unverified"  # no transcription route in the fake
+    assert "returned 404" in meta["subtitles"]["reason"]  # and the report says why
 
     # Source preserved read-only with its hash.
     copy = folder / "source" / "matchday.md"
@@ -257,3 +258,16 @@ def test_every_cue_wraps_within_the_line_limit():
     cues = subtitles.build_cues([{"text": t, "start": n * 10.0, "end": n * 10.0 + 9} for n, t in enumerate(texts)], subs)
     assert all(len(c["lines"]) <= 2 and all(len(line) <= 42 for line in c["lines"]) for c in cues)
     assert " ".join(c["text"] for c in cues).split() == " ".join(texts).split()
+
+
+def test_licence_refusal_from_the_recogniser_is_reported(cfg, tmp_path):
+    def handler(request):
+        if request.url.path == "/v1/audio/transcriptions":
+            return httpx.Response(403, json={"detail": {"code": "model_licence_required",
+                                                        "message": "Accept the licence first."}})
+        return FakeVoiceStudio()(request)
+    folder = prod.create(cfg, brand_id="ascend", project="x", text="Be still.", mode="NARRATE",
+                         content_type="devotional", exports=["wav", "srt"])
+    with Engine("http://x", transport=httpx.MockTransport(handler)) as c:
+        out = prod.render(cfg, folder, c)
+    assert "403" in out["subtitles"]["reason"] and "model_licence_required" in out["subtitles"]["reason"]

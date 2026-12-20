@@ -110,7 +110,8 @@ def _norm(w: str) -> str:
     return re.sub(r"[^a-z0-9]", "", w.lower().replace("\u2019", "'"))
 
 
-def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] | None) -> dict:
+def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] | None,
+           asr_error: str = "") -> dict:
     problems, notes = [], []
     prev_end = 0.0
     for c in cues:
@@ -127,7 +128,7 @@ def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] 
             notes.append(f"cue {c['index']} reads fast ({cps:.0f} characters per second)")
         prev_end = c["end"]
 
-    asr = {"ran": False}
+    asr = {"ran": False, "error": asr_error}
     if words:
         tol = cfg_subs["asr_tolerance_s"]
         hyp = [(_norm(w.get("word", "")), float(w["start"]), float(w["end"])) for w in words if _norm(w.get("word", ""))]
@@ -160,6 +161,7 @@ def verify(cues: list[dict], duration: float, cfg_subs: dict, words: list[dict] 
     verified = not problems and asr["ran"]
     reason = ("all checks passed" if verified else
               "; ".join(problems) if problems else
-              "speech-recognition cross-check was not available, so timing is unverified")
+              "speech-recognition cross-check was not available, so timing is unverified"
+              + (f" ({asr_error})" if asr_error else ""))
     return {"verified": verified, "status": "verified" if verified else "unverified", "reason": reason,
             "cues": len(cues), "problems": problems, "notes": notes, "asr": asr}

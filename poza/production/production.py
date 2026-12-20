@@ -460,13 +460,14 @@ def finish(cfg: dict, folder: Path, client, *, licence: dict | None = None) -> d
 
     # Subtitles are built and verified for every master; exported when selected.
     cues = subtitles.build_cues(timeline, cfg["subtitles"])
-    words = None
+    words, asr_error = None, "no WAV export to check against"
     if "wav" in files:
         try:
             words = client.words((folder / files["wav"]).read_bytes())
-        except Exception:
-            words = None
-    check = subtitles.verify(cues, duration, cfg["subtitles"], words)
+            asr_error = getattr(client, "words_error", "")
+        except Exception as e:
+            words, asr_error = None, f"transcription failed: {e}"[:200]
+    check = subtitles.verify(cues, duration, cfg["subtitles"], words, asr_error)
     if "srt" in state["exports"]:
         write_bytes(mdir / f"{base}.srt", subtitles.to_srt(cues).encode("utf-8"), create_only=True)
         files["srt"] = f"master/{base}.srt"
