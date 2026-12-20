@@ -49,6 +49,21 @@ claude mcp remove --scope user poza-audio
 claude mcp add --scope user poza-audio -- 'C:\POZA-DIGITAL\VoiceStudio-dev\.venv\Scripts\python.exe' 'C:\POZA-DIGITAL\VoiceStudio-dev\poza\voice-library\mcp_server.py'
 ```
 
+## Pronunciation dictionary
+
+Under `pronunciation` in [brands.json](brands.json). Words match whole and in any case. Only
+the voice engine sees the respelling: your script and the saved `.json` keep the original.
+
+| Word | Said as | Status |
+|---|---|---|
+| Weah, Wiah | wee-yah | User-approved |
+| Gbarpolu | bye-poo-lu (alternative: buy-poo-lu) | User-approved |
+| Gbarnga | Bahnga | Unverified guess |
+| CRIXWORKS | Crix Works | Unverified guess |
+
+Weah and Wiah are variants of the same name used by different ethnic groups within the same
+county. They share the same pronunciation. To use an alternative, make it the `say` value.
+
 ## Change it
 
 Edit [brands.json](brands.json) for voices, speed, pauses, sound effects, lengths, the output

@@ -45,9 +45,10 @@ def pick(table: dict, key: str, what: str) -> dict:
 
 
 def respell(text: str, lexicon: dict) -> str:
+    """Swap whole words, in any case, for how they are said. Only the engine sees this."""
     if not lexicon:
         return text
-    lower = {k.lower(): v for k, v in lexicon.items()}
+    lower = {k.lower(): v["say"] for k, v in lexicon.items()}
     keys = "|".join(re.escape(k) for k in sorted(lexicon, key=len, reverse=True))
     return re.sub(rf"(?<!\w)(?:{keys})(?!\w)", lambda m: lower[m[0].lower()], text, flags=re.I)
 

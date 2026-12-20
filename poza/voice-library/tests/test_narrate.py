@@ -48,7 +48,7 @@ def test_saves_in_the_brand_folder_with_the_brand_voice(cfg, tmp_path):
     out = Path(r["file"])
     assert out.parent == tmp_path / "ascend" / "explainer" and out.exists()
     assert seen[0]["preset_voice"] == cfg["brands"]["ascend"]["voice"]
-    assert "Wayah" in seen[0]["text"]
+    assert "wee-yah" in seen[0]["text"]
     saved = json.loads(out.with_suffix(".json").read_text(encoding="utf-8"))
     assert "Weah" in saved["script"] and saved["synthetic_voice"] is True
     assert sf.info(out).samplerate == 48000 and r["warning"] is None
@@ -75,7 +75,9 @@ def test_long_script_is_split_without_losing_words():
 
 
 def test_respelling_matches_whole_words_only():
-    assert n.respell("weah, Weahville", {"Weah": "Wayah"}) == "Wayah, Weahville"
+    lexicon = n.load_config()["pronunciation"]
+    assert n.respell("WEAH, wiah's, Weahville, Gbarpolu. GBARPOLUAN", lexicon) == \
+        "wee-yah, wee-yah's, Weahville, bye-poo-lu. GBARPOLUAN"
 
 
 @pytest.mark.parametrize("args, message", [

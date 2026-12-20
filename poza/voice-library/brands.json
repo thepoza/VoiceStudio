@@ -50,8 +50,19 @@
     "longform": {"name": "10 to 20 minute documentary or devotional", "min_s": 600, "max_s": 1200, "paragraph_gap_ms": 900, "fit_to_length": false}
   },
   "pronunciation": {
-    "Weah": "Wayah",
-    "Gbarnga": "Bahnga",
-    "CRIXWORKS": "Crix Works"
+    "Weah": {
+      "say": "wee-yah", "status": "user-approved", "approved_on": "2026-12-19",
+      "note": "Weah and Wiah are variants of the same name used by different ethnic groups within the same county. They share the same pronunciation."
+    },
+    "Wiah": {
+      "say": "wee-yah", "status": "user-approved", "approved_on": "2026-12-19",
+      "note": "Weah and Wiah are variants of the same name used by different ethnic groups within the same county. They share the same pronunciation."
+    },
+    "Gbarpolu": {
+      "say": "bye-poo-lu", "alternatives": ["buy-poo-lu"],
+      "status": "user-approved", "approved_on": "2026-12-19"
+    },
+    "Gbarnga": { "say": "Bahnga", "status": "unverified" },
+    "CRIXWORKS": { "say": "Crix Works", "status": "unverified" }
   }
 }

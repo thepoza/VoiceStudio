@@ -40,8 +40,8 @@ A 1,664-word Ascend script (the sample text repeated) made 11 min 20 s of audio 
 ## Liberian names
 
 Every engine misread **Weah**, and **Gbarnga** came out as "jibarnga" or similar.
-`brands.json` now respells both, as "Wayah" and "Bahnga". Those respellings are a guess:
-please confirm how they should sound.
+`brands.json` now respells Weah as "wee-yah", which the user approved, and Gbarnga as
+"Bahnga", which is still a guess. The results above came before these respellings.
 
 ## Licences
 
