@@ -11,12 +11,24 @@ voices from the voice library and runs through VoiceStudio. Nothing leaves your 
    It is ready when `http://127.0.0.1:3910/health` says `ok` (about a minute).
 3. Ask Claude, or use the command line (section 7).
 
+Before a long job (over about 5 minutes of audio) start the engine fresh and close spare
+browser tabs: the engine uses up to about 4 GB of memory, and POZA AUDIO pauses safely if free
+memory drops below 1.5 GB.
+
 To stop, press **Ctrl+C** in that window. If a production is rendering, every finished section
 is already saved; run it again later and it continues where it stopped.
 
 ## 2. Ask Claude
 
-Claude uses the `poza-audio` MCP server. Examples:
+Claude uses the `poza-audio` MCP server. It replaces the Phase 2 voice-library server of the
+same name; register it once from `C:\POZA-DIGITAL\VoiceStudio-dev` in Git Bash:
+
+```bash
+claude mcp remove poza-audio
+claude mcp add poza-audio -- "$PWD/.venv/Scripts/python" "$PWD/poza/production/mcp_server.py"
+```
+
+Examples:
 
 | You say | What happens |
 |---|---|
@@ -74,6 +86,17 @@ from the audio itself, and then VoiceStudio's speech recogniser listens to the m
 every cue. If that check can't run or disagrees, the SRT is marked **unverified** with the
 reason; it is never passed off as checked.
 
+- **Unverified means "look at it", not "it's wrong".** Open the JSON, read the listed cues and
+  play those few seconds. When the recogniser skips a cue, POZA AUDIO listens to that cue on its
+  own before flagging it, so few false flags remain.
+- **What the check can miss.** Shifts of the whole file, drift, and cue edges next to a pause
+  are caught. A single split in the middle of a sentence that is up to about 0.6 s off can pass
+  unnoticed (in tests, 0.3 s was mostly missed and 1 s mostly caught). For a high-stakes video,
+  scrub those mid-sentence cue changes once.
+- **Re-checking.** `recheck FOLDER` re-times and re-checks the latest master and writes a new
+  `master/<name>.subtitle-check-<time>.srt` and `.json` beside it; the original SRT is not
+  touched. Always use the newest subtitle-check SRT in that folder.
+
 **AI disclosure.** "Narration generated using AI voice technology by POZA DIGITAL." goes into
 the file tags, the JSON and `publish-rN.txt`. Nothing is spoken in the narration unless you ask.
 
@@ -113,6 +136,7 @@ $PA status  "C:/POZA-DIGITAL/09-OUTPUT/audio/ascend/devotions/2026-12-21/be-stil
 $PA approve FOLDER                      # a DRAFT
 $PA verify  FOLDER --source "https://…" --source "LISGIS report"   # news
 $PA render  FOLDER                      # start, resume or retry
+$PA recheck FOLDER                     # re-check subtitle timing
 $PA regen   FOLDER --section 3
 $PA take    FOLDER --section 3 --take 1 --remaster
 $PA pause   FOLDER        /  $PA cancel FOLDER
@@ -145,7 +169,8 @@ Voice: POZA Digital professional news presenter. Exports: WAV, MP3, SRT and JSON
 | … needs editorial verification | Give who verified it and the sources. |
 | … not cleared for commercial use | That engine is blocked in the licence registry. |
 | Only N GB free on the output drive | Free space on C: (minimum 3 GB). |
-| Subtitles unverified | Read the reason; the recogniser may be missing or a cue is off. |
+| Subtitles unverified | Read the reason and play the listed cues; see section 4. |
+| Only N GB of memory is free | The engine peaks near 4 GB on long jobs. Close spare browser tabs, or restart the engine (Ctrl+C, start again) and run it again; it resumes. |
 | ffmpeg was not found | Run `. ../VoiceStudio-dev-data/env.sh` first. |
 
 Tests: `.venv/Scripts/python -m pytest poza/production/tests -q`
