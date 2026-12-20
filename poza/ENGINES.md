@@ -7,14 +7,14 @@ This page narrows it to what fits a 4 GB GTX 1050 + CPU PyTorch.
 
 | Engine | Use | Notes |
 |---|---|---|
+| Supertonic-3 | Brand narration (main voice) | CPU, 44.1 kHz, 7 preset voices, no cloning. Installed and licence accepted in Phase 2. |
 | KittenTTS | Fast English narration | CPU, 78 MB, 8 preset voices, no cloning. Used for the baseline sample. |
 
 ## Good next candidates (CPU or low VRAM)
 
 | Engine | Use | Notes |
 |---|---|---|
-| OmniVoice GGUF (Q4_K_M ~659 MB / Q8_0 ~945 MB) | Cloning + voice design, many languages | Low-VRAM build of the default engine; CUDA, Vulkan or CPU. Native binary ships in the desktop installers; from source see upstream `docs/engines/omnivoice-gguf.md`. |
-| Supertonic-3 | Fast multilingual presets | CPU, 7 preset voices, `uv sync --extra supertonic` + license |
+| OmniVoice GGUF (Q4_K_M ~659 MB / Q8_0 ~945 MB) | **Non-commercial licence, so not for ads or monetised video.** Cloning + voice design, many languages | Low-VRAM build of the default engine; CUDA, Vulkan or CPU. Native binary ships in the desktop installers; from source see upstream `docs/engines/omnivoice-gguf.md`. |
 | PocketTTS (Kyutai) | Light cloning on CPU | `uv sync --extra pockettts` + license |
 | Sherpa-ONNX | Offline presets | `pip install sherpa-onnx` + model dir |
 | whisper.cpp / faster-whisper (small models) | Transcription, dictation | CPU fine for small/base models |

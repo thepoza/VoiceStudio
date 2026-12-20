@@ -1,0 +1,288 @@
+class,test,evidence
+bash-stub,tests.test_ci_apt_retry.test_helper_takes_the_stubbed_sudo_path_even_as_root,passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/analytics.json-android-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/analytics.json-android],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/analytics.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/analytics.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/diagnostics.json-android-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/diagnostics.json-android],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/diagnostics.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[config/diagnostics.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[tests/fixtures/diagnostic-app-events.json-android-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[tests/fixtures/diagnostic-app-events.json-android],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[tests/fixtures/diagnostic-app-events.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_all_mobile_jobs_invalidate_for_actual_diagnostic_inputs[tests/fixtures/diagnostic-app-events.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_changes_outside_the_inputs_keep_the_key[<lambda>0],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_changes_outside_the_inputs_keep_the_key[<lambda>1],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_changes_outside_the_inputs_keep_the_key[<lambda>2],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>0],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>1],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>2],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>3],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>4],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>5],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>6],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>7],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_every_input_change_moves_the_key[<lambda>8],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/android/app/build.gradle.kts-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/android/app/build.gradle.kts-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/android/app/src/test/kotlin/DiagnosticReportsTest.kt-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/android/app/src/test/kotlin/DiagnosticReportsTest.kt-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/android/core/network/src/main/kotlin/DiagnosticReports.kt-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/android/core/network/src/main/kotlin/DiagnosticReports.kt-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/native/android/build.sh-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_reuse_pass_after_android_only_changes[mobile/native/android/build.sh-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[LICENSE-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[LICENSE-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[docs/logo.png-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[docs/logo.png-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/public/signal-field.webp-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/public/signal-field.webp-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/src/renderer/src/components/brand-icons.tsx-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/src/renderer/src/components/brand-icons.tsx-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/src/renderer/src/i18n/locales/en.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/src/renderer/src/i18n/locales/en.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/src/shared/utils/languages.js-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[electron/src/shared/utils/languages.js-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/models.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/models.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/project-fixtures/fixture.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/project-fixtures/fixture.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/strings.android-additions.en.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/strings.android-additions.en.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/tokens.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/contract/tokens.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/VoiceStudio/App/Fixture.swift-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/VoiceStudio/App/Fixture.swift-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/VoiceStudioKit/Package.swift-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/VoiceStudioKit/Package.swift-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/VoiceStudioUITests/Fixture.swift-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/VoiceStudioUITests/Fixture.swift-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/scripts/prepare_resources.py-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/ios/scripts/prepare_resources.py-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/native/ios/build.py-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/native/ios/build.py-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/native/ios/patches/fixture.patch-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/native/ios/patches/fixture.patch-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/native/pins.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[mobile/native/pins.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[package.json-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[package.json-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[path-len65-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[path-len65-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[scripts/generate_supermetry_config.py-ios-inference],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_ios_jobs_still_invalidate_for_actual_ios_and_shared_inputs[scripts/generate_supermetry_config.py-ios],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_only_pull_requests_and_merge_groups_may_skip[merge_group-true-false],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_only_pull_requests_and_merge_groups_may_skip[pull_request-true-true],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_only_pull_requests_and_merge_groups_may_skip[push-false-true],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_only_pull_requests_and_merge_groups_may_skip[release-false-true],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_only_pull_requests_and_merge_groups_may_skip[schedule-false-true],passes with Git Bash
+bash-stub,tests.test_ci_pass_cache.test_only_pull_requests_and_merge_groups_may_skip[workflow_dispatch-false-true],passes with Git Bash
+bash-stub,tests.test_ci_required_gate.test_a_documentation_only_change_passes_with_every_job_skipped[],passes with Git Bash
+bash-stub,tests.test_ci_required_gate.test_a_documentation_only_change_passes_with_every_job_skipped[held],passes with Git Bash
+bash-stub,tests.test_ci_required_gate.test_electron_jobs_may_be_skipped_only_when_detection_said_so,passes with Git Bash
+bash-stub,tests.test_ci_required_gate.test_the_gate_passes_only_when_every_job_passed,passes with Git Bash
+bash-stub,tests.test_ci_runtime_scope.test_only_an_explicit_successful_skip_can_satisfy_the_required_check,passes with Git Bash
+bash-stub,tests.test_ci_runtime_scope.test_the_required_check_names_the_cla_hold,passes with Git Bash
+bash-stub,tests.test_docker_cudnn8_compat.test_compat_install_is_isolated_and_cuda_only[cuda-False-True],passes with Git Bash
+bash-stub,tests.test_docker_cudnn8_compat.test_compat_install_is_isolated_and_cuda_only[cuda-True-False],passes with Git Bash
+bash-stub,tests.test_docker_cudnn8_compat.test_compat_install_is_isolated_and_cuda_only[rocm-False-True],passes with Git Bash
+bash-stub,tests.test_docker_workflow.test_rocm_base_follows_the_checked_out_torch_pin[None-pytorch_release_2.8.0],passes with Git Bash
+bash-stub,tests.test_docker_workflow.test_rocm_base_follows_the_checked_out_torch_pin[torch==2.10.0\ntorchaudio==2.10.0\n-pytorch_release_2.10.0],passes with Git Bash
+bash-stub,tests.test_docker_workflow.test_rocm_base_follows_the_checked_out_torch_pin[torch==2.8.0\ntorchaudio==2.8.0\n-pytorch_release_2.8.0],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_packaging_omits_empty_signing_credentials[credentials0-|],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_packaging_omits_empty_signing_credentials[credentials1-|],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_packaging_omits_empty_signing_credentials[credentials2-x|x],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_release_downloads_legacy_feeds_only_from_final_tauri_tag[v0.5.3-False-error],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_release_downloads_legacy_feeds_only_from_final_tauri_tag[v0.5.3-True-missing],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_release_downloads_legacy_feeds_only_from_final_tauri_tag[v0.5.3-True-present],passes with Git Bash
+bash-stub,tests.test_electron_transition.test_snap_store_workflow_builds_strict_snap_and_uploads_only_tags_to_candidate,passes with Git Bash
+bash-stub,tests.test_electron_transition.test_snap_upload_releases_candidate_only_for_the_newest_tag[v0.5.8--error-false],passes with Git Bash
+bash-stub,tests.test_ios_archive_signing.test_unsigned_older_release_cleanup_needs_no_new_signing_helper,passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_a_rehearsal_request_cannot_ask_to_publish[false--false-True],passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_a_surviving_phone_app_keeps_its_layout[built0],passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_a_surviving_phone_app_keeps_its_layout[built1],passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_a_surviving_phone_app_keeps_its_layout[built2],passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_missing_phone_binaries_are_listed_only_in_a_rehearsal[false-False],passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_missing_phone_binaries_are_listed_only_in_a_rehearsal[true-True],passes with Git Bash
+bash-stub,tests.test_release_rehearsal.test_publishing_steps_stop_a_rehearsal_before_calling_github,passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[False-True-0-0-0-expected4-True-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[False-True-0-0-0-expected4-True-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[False-True-0-1-0-expected3-False-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[False-True-0-1-0-expected3-False-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-False-0-1-0-expected2-True-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-False-0-1-0-expected2-True-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-0-0-0-expected1-True-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-0-0-0-expected1-True-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-0-0-1-expected6-False-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-0-0-1-expected6-False-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-0-1-0-expected0-False-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-0-1-0-expected0-False-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-1-0-0-expected5-False-arm64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_actual_mac_publication_shell_enforces_trust_per_platform[True-True-1-0-0-expected5-False-x64],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_mac_package_discovers_the_imported_developer_id,passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-Error Domain=NSURLErrorDomain Code=-1001 timed out-2-True],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-Failed to notarize via notarytool. status: Invalid-1-False],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-Failed to staple your application with code: 68-2-True],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-codesign failed-1-False],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-message-len69-1-False],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-message-len74-2-True],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[1-message-len75-2-True],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[2-Failed to staple your application with code: 68-3-True],passes with Git Bash
+bash-stub,tests.test_release_signing_notes.test_package_builds_again_only_when_apple_drops_the_connection[3-Failed to staple your application with code: 68-3-False],passes with Git Bash
+check-upstream,tests.test_bundled_code_policy.test_store_build_rejects_model_supplied_python_source,"assert 'BUNDLED_CODE_POLICY' in 'Traceback (most recent call last):\n  File ""<string>"", line 2, in <module>\n  File ""/unbundled/model.py"", line 1, in <module>\n"
+check-upstream,tests.test_bundled_code_policy.test_store_build_rejects_package_installer_subprocess_before_it_runs,"assert 'executable installation is store-managed' in 'Traceback (most recent call last):\n  File ""<string>"", line 2, in <module>\n  File ""~\\"
+python3-store-stub,tests.test_ios_archive_signing.test_workflow_cleanup_removes_helper_but_preserves_failure_and_recovery_marker[ios-testflight.yml-testflight],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_ios_archive_signing.test_workflow_cleanup_removes_helper_but_preserves_failure_and_recovery_marker[mobile-release.yml-ios],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_merge_group_keeps_package_exclusions[.github/workflows/docs-drift.yml],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_merge_group_keeps_package_exclusions[mobile/android/app/src/main/Example.kt],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_failed_api_runs_fully[merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_failed_api_runs_fully[pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_failed_api_runs_fully[push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-.github/workflows/nix.yml],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-bun.lock],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-config/diagnostics.json],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-docs/licensing/model-license-data.json],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-docs/logo.png],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-docs/logo.svg],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-electron/src/main/backend.ts],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-electron/tests/ui-crawler.mjs],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-flake.lock],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[merge_group-flake.nix],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-.github/workflows/nix.yml],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-bun.lock],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-config/diagnostics.json],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-docs/licensing/model-license-data.json],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-docs/logo.png],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-docs/logo.svg],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-electron/src/main/backend.ts],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-electron/tests/ui-crawler.mjs],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-flake.lock],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[pull_request-flake.nix],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-.github/workflows/nix.yml],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-bun.lock],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-config/diagnostics.json],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-docs/licensing/model-license-data.json],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-docs/logo.png],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-docs/logo.svg],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-electron/src/main/backend.ts],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-electron/tests/ui-crawler.mjs],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-flake.lock],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_keeps_real_inputs_and_mixed_changes[push-flake.nix],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_manual_and_release_always_run[release],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_manual_and_release_always_run[workflow_dispatch],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[docs/install/nix.md-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[docs/install/nix.md-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[docs/install/nix.md-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[electron/src/main/backend.test.ts-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[electron/src/main/backend.test.ts-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[electron/src/main/backend.test.ts-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[electron/tests/deb-scripts.test.mjs-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[electron/tests/deb-scripts.test.mjs-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_skips_actual_docs_and_test_only_changes[electron/tests/deb-scripts.test.mjs-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_truncated_change_lists_run_fully[merge_group-300],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_truncated_change_lists_run_fully[pull_request-3000],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_truncated_change_lists_run_fully[push-300],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files0-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files0-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files0-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files1-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files1-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files1-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files2-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files2-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files2-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files3-merge_group],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files3-pull_request],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_nix_runtime_scope.test_nix_scope_unknown_evidence_runs_fully[files3-push],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_release_rehearsal.test_a_broken_leg_still_fails_but_every_absent_leg_is_reported,"AssertionError: assert (9009 != 0 and 'electron-stable-win32-x64.yml' in 'Python was not found; run without arguments to install from the Microsoft Store, or di"
+python3-store-stub,tests.test_release_rehearsal.test_prepare_cli_keeps_releases_strict,"AssertionError: assert (9009 != 0 and 'only for --rehearsal' in 'Python was not found; run without arguments to install from the Microsoft Store, or disable thi"
+python3-store-stub,tests.test_release_rehearsal.test_prepare_cli_takes_a_tag_or_rehearsal_not_both,"AssertionError: assert (9009 != 0 and 'not allowed with' in 'Python was not found; run without arguments to install from the Microsoft Store, or disable this sh"
+python3-store-stub,tests.test_release_signing_notes.test_actual_android_measurement_shell_works_from_an_old_checkout[False-0-True-signed],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_release_signing_notes.test_actual_android_measurement_shell_works_from_an_old_checkout[True-0-True-signed],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_release_signing_notes.test_actual_android_measurement_shell_works_from_an_old_checkout[True-1-True-unverified],"AssertionError: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app se"
+python3-store-stub,tests.test_supermetry_app_build_config.test_cli_never_prints_key_and_credential_free_rebuild_erases_old_metadata,"subprocess.CalledProcessError: Command '['~\\AppData\\Local\\Microsoft\\WindowsApps\\python3.EXE', 'C:\\POZA-DIGITAL\\VoiceStudio-dev\\script"
+slow-app-start,tests.probe.test_probe_coverage.test_coverage_critic,app start-up ran past the test's time limit
+slow-app-start,tests.probe.test_probe_dictation.test_dictation_ws_contract,app start-up ran past the test's time limit
+slow-app-start,tests.probe.test_probe_engines.test_engine_matrix,app start-up ran past the test's time limit
+slow-app-start,tests.probe.test_probe_migration.test_migration_upgrades_existing_data,app start-up ran past the test's time limit
+smart-fit,tests.test_smart_fit_export.TestDownloadEndpointIntegration.test_export_tpad_branch_track_longer_than_video,assert 11.466667 == 12.0 ± 0.05
+smart-fit,tests.test_smart_fit_export.TestRetimeExecutorIntegration.test_batched_path_with_batch_size_two,assert 11.341667 == 11.5 ± 0.05
+smart-fit,tests.test_smart_fit_export.TestRetimeExecutorIntegration.test_batched_tail_pad_branch_freezes_last_frame,assert 11.341667 == 12.1 ± 0.05
+test-interference,tests.test_no_audio_track.test_asr_decode_of_video_without_audio_raises_no_audio_track,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_batch_extract_reports_no_audio_track,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_clone_profile_refuses_reference_without_audio,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_dub_extract_of_video_with_audio_still_extracts,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_dub_extract_of_video_without_audio_reports_no_audio_track[probe],fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_dub_extract_of_video_without_audio_reports_no_audio_track[stderr-fallback],fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_extract_failure_helper_keeps_other_failures,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_gallery_upload_refuses_video_without_audio,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_openai_transcription_of_video_without_audio_is_a_400,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_probe_tells_audio_from_no_audio,fails only in the full run (WinError 193); passes alone
+test-interference,tests.test_no_audio_track.test_transcribe_upload_of_video_without_audio_names_the_cause,fails only in the full run (WinError 193); passes alone
+windows-assumption,tests.backend.services.test_ffmpeg_utils.test_resolve_ffprobe_env_var_with_command_name_resolves_via_which,AssertionError: assert None == '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw0\\test_resolve_ffprobe_env_var_w0\\ffprobe'
+windows-assumption,tests.backend.services.test_ffmpeg_utils.test_resolve_ffprobe_falls_back_to_legacy_FFPROBE_PATH,AssertionError: assert '~\\ffprobe.EXE' == '~
+windows-assumption,tests.backend.services.test_ffmpeg_utils.test_resolve_ffprobe_omnivoice_path_takes_precedence_over_legacy,AssertionError: assert '~\\ffprobe.EXE' == '~
+windows-assumption,tests.backend.services.test_ffmpeg_utils.test_resolve_ffprobe_prefers_omnivoice_env_var,AssertionError: assert '~\\ffprobe.EXE' == '~\\ffprobe'
+windows-assumption,tests.backend.services.test_ffmpeg_utils.test_resolve_ffprobe_rejects_non_runnable_candidate,AssertionError: assert None == '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw0\\test_resolve_ffprobe_rejects_n0\\ffprobe-g
+windows-assumption,tests.backend.services.test_indextts_backward_compat.test_hf_home_marker_present_after_bootstrap,RuntimeError: uv pip install -e failed during IndexTTS bootstrap (~\AppData\Local\Temp\pytest-of-user\pytest-5\popen-gw0\test_hf_home_mark
+windows-assumption,tests.backend.services.test_indextts_backward_compat.test_resolve_caches_result,RuntimeError: uv pip install -e failed during IndexTTS bootstrap (~\AppData\Local\Temp\pytest-of-user\pytest-5\popen-gw0\test_resolve_cach
+windows-assumption,tests.backend.services.test_indextts_backward_compat.test_venv_probe_falls_back_to_engines_path,RuntimeError: IndexTTS 2.5 is not installed. Set the OMNIVOICE_INDEXTTS_DIR environment variable to your IndexTTS clone (the directory that contains checkpoints
+windows-assumption,tests.backend.services.test_indextts_backward_compat.test_venv_probe_prefers_omnivoice_indextts_dir,RuntimeError: uv venv failed for IndexTTS bootstrap at ~\AppData\Local\Temp\pytest-of-user\pytest-5\popen-gw0\test_venv_probe_prefers_omni
+windows-assumption,tests.backend.services.test_indextts_sidecar.test_sidecar_2_fallback_keeps_target_tokens_and_drops_25_only_kwargs,AssertionError: assert False
+windows-assumption,tests.backend.services.test_indextts_sidecar.test_sidecar_loader_keeps_user_managed_v2_compatibility,AssertionError: assert False
+windows-assumption,tests.test_ci_apt_retry.test_apt_conf_dropin_written,FileNotFoundError: [Errno 2] No such file or directory: '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw0\\test_apt_conf_dro
+windows-assumption,tests.test_ci_apt_retry.test_resolvers_switch_alone_is_enough_when_it_works,AssertionError: assert False
+windows-assumption,tests.test_ci_apt_retry.test_retry_gives_up_after_four_attempts,AssertionError: assert '0' == '4'
+windows-assumption,tests.test_ci_apt_retry.test_retry_succeeds_after_transient_failures,AssertionError: assert '0' == '3'
+windows-assumption,tests.test_ci_apt_retry.test_unresolvable_mirrors_are_pinned_in_hosts,AssertionError: assert '192.0.2.7 azure.archive.ubuntu.com' in '127.0.0.1 localhost\n'
+windows-assumption,tests.test_ci_apt_retry.test_update_that_exits_zero_with_fetch_failures_is_retried,AssertionError: assert '0' == '2'
+windows-assumption,tests.test_ci_apt_retry.test_workflows_that_build_older_refs_fetch_the_helper_when_missing[helper-missing],FileNotFoundError: [Errno 2] No such file or directory: '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw0\\test_workflows_th
+windows-assumption,tests.test_ci_apt_retry.test_workflows_that_build_older_refs_fetch_the_helper_when_missing[helper-present],FileNotFoundError: [Errno 2] No such file or directory: '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw0\\test_workflows_th
+windows-assumption,tests.test_cla_audit.test_head_file_inventory_excludes_gitlinks_and_uncommitted_files,OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw1\\test_head_file_inventory_exclu0\\ta
+windows-assumption,tests.test_docker_cudnn8_compat.test_compat_install_is_skipped_on_aarch64,assert 49 == 0
+windows-assumption,tests.test_electron_transition.test_release_tag_override_preserves_exact_tag_checkout[refs/heads/main-v1.2.3-refs/tags/v1.2.3-True-True],"AssertionError: b""fatal: ambiguous argument 'refs/tags/v1.2.3^{commit}': unknown revision or path not in the working tree."
+windows-assumption,tests.test_electron_transition.test_release_tag_override_preserves_exact_tag_checkout[refs/tags/v1.2.3--refs/tags/v1.2.3-True-True],"AssertionError: b""fatal: ambiguous argument 'refs/tags/v1.2.3^{commit}': unknown revision or path not in the working tree."
+windows-assumption,tests.test_electron_transition.test_snap_upload_releases_candidate_only_for_the_newest_tag[v0.5.8-v0.5.10-None-true],AssertionError: remote: Repository not found.
+windows-assumption,"tests.test_electron_transition.test_snap_upload_releases_candidate_only_for_the_newest_tag[v0.5.8-v0.5.8-candidate,stable-true]",AssertionError: remote: Repository not found.
+windows-assumption,tests.test_electron_transition.test_snap_upload_releases_candidate_only_for_the_newest_tag[v0.5.8-v0.5.8-candidate-false],AssertionError: remote: Repository not found.
+windows-assumption,"tests.test_electron_transition.test_unsigned_publish_needs_owner_or_listed_publisher[ other , maintainer -maintainer-maintainer-True]","AssertionError: b""fatal: ambiguous argument 'refs/tags/v1.2.3^{commit}': unknown revision or path not in the working tree."
+windows-assumption,tests.test_electron_transition.test_unsigned_publish_needs_owner_or_listed_publisher[-owner-owner-True],"AssertionError: b""fatal: ambiguous argument 'refs/tags/v1.2.3^{commit}': unknown revision or path not in the working tree."
+windows-assumption,tests.test_electron_transition.test_unsigned_publish_needs_owner_or_listed_publisher[maintainer-maintainer-maintainer-True],"AssertionError: b""fatal: ambiguous argument 'refs/tags/v1.2.3^{commit}': unknown revision or path not in the working tree."
+windows-assumption,tests.test_failure_classify.test_transformers_import_hint_versions_match_the_constraint_file,UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 15496: character maps to <undefined>
+windows-assumption,tests.test_generation_audio_guard.test_bare_windows_missing_process_error_is_actionable,AssertionError: missing ffmpeg unexpectedly launched
+windows-assumption,tests.test_generation_audio_guard.test_posix_missing_media_process_error_is_actionable,AssertionError: missing ffmpeg unexpectedly launched
+windows-assumption,tests.test_mas_python_runtime.test_staging_drops_tk_which_references_a_private_appkit_symbol,"AssertionError: assert 'lib/python3.11/threading.py' in {'bin', 'bin\\python3', 'bin\\python3.11', 'lib', 'lib\\python3.11', 'lib\\python3.11\\lib-dynload', ..."
+windows-assumption,tests.test_mas_python_runtime.test_staging_preserves_relative_links_licenses_and_records_hashes,KeyError: 'lib/python3.11/site-packages/sample.py'
+windows-assumption,tests.test_media_tool_missing.test_separate_directories_are_both_added,AssertionError: assert ['~\\b'] == ['~\\b']
+windows-assumption,tests.test_media_tool_missing.test_the_resolved_binaries_are_published_on_PATH,AssertionError: assert ['~\\shims'] == ['~\\media']
+windows-assumption,tests.test_mobile_contributors.test_mobile_maintainer_catalog_matches_desktop,AssertionError: 4 |
+windows-assumption,tests.test_mobile_mp3_source.test_mobile_mp3_upstream_sources_and_packaged_licence_are_pinned,AssertionError: Unpinned encoder input
+windows-assumption,tests.test_profile_delete_regression.test_busy_nested_portrait_reports_confined_relative_location,AssertionError: assert '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw1\\test_busy_nested_portrait_repo0\\portraits\\voice.
+windows-assumption,tests.test_profile_delete_regression.test_cleanup_error_after_commit_does_not_stop_other_assets,AssertionError: assert '~\\AppData\\Local\\Temp\\pytest-of-user\\pytest-5\\popen-gw1\\test_cleanup_error_after_commi0\\ref.wav' in 'WARN
+windows-assumption,tests.test_release_signing_notes.test_actual_android_measurement_shell_works_from_an_old_checkout[False-1-False-None],"AssertionError: assert ['verify', '-...ceStudio.apk'] == ['verify', '-...ceStudio.apk']"
+windows-assumption,tests.test_release_signing_notes.test_release_notes_helper_comes_from_the_workflow_commit,"subprocess.CalledProcessError: Command '['C:\\Program Files\\Git\\bin\\bash.exe', '-e', '-c', 'gh api -H ""Accept: application/vnd.github.raw"" \\\n  ""repos/$GITH"
+windows-assumption,tests.test_video_encoder.test_scale_filter_matches_ffmpeg[1280x720-960x540],OSError: [WinError 193] %1 is not a valid Win32 application
+windows-assumption,tests.test_video_encoder.test_scale_filter_matches_ffmpeg[640x360-640x360],OSError: [WinError 193] %1 is not a valid Win32 application
+windows-assumption,tests.test_video_encoder.test_scale_filter_matches_ffmpeg[720x1280-540x960],OSError: [WinError 193] %1 is not a valid Win32 application
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_api_errors_are_actionable_without_echoing_credentials_or_body,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpxw4x7eyn\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_big_file_host_is_for_the_file_upload_only,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpzo1obf9k\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_default_archive_uses_committed_tree_instead_of_local_edits,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpmztrxhhm\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_documented_http_upload_urls_are_upgraded_before_sending_credentials,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp5l9acbri\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_empty_or_oversize_files_make_no_requests,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpzi6ye4x6\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_file_override_and_no_wait_print_link_without_key,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp33l372eu\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_flagged_engines_fail_but_unsupported_only_is_inconclusive,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpwiwo3vdr\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_generic_requests_still_refuse_http,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp8h74f2k4\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_large_upload_gets_one_use_url_then_uploads,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpwzuhf_br\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_large_upload_may_use_the_big_file_host_virustotal_returns,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpv_5cq29s\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_make_passes_file_override_without_needing_a_live_api,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp21z_tdus\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_missing_key_fails_before_archive_or_network,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp1he996uc\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_plain_make_keeps_the_existing_release_default,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpnu9uludy\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_poll_deadline_prevents_waiting_for_another_quota_slot,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp9dotba2u\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_polling_waits_for_completed_analysis,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp56evwifh\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_redirects_never_forward_credentials,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpzft63h63\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_rejected_upload_url_diagnostic_omits_tokens_and_credentials,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp0humy5ww\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_requests_respect_public_api_interval,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp7e0ycgkf\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_small_upload_streams_multipart_with_exact_length_and_basename,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmp2ykkuqn5\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_timeout_is_not_a_clean_verdict,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmprrm68yq5\\public ""sample"".zip'"
+windows-assumption,tests.test_virustotal.VirusTotalTests.test_untrusted_upload_url_cannot_receive_file_or_key,"OSError: [Errno 22] Invalid argument: '~\\AppData\\Local\\Temp\\tmpf_q94k36\\public ""sample"".zip'"

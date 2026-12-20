@@ -1,0 +1,57 @@
+{
+  "output_root": "C:/POZA-DIGITAL/09-OUTPUT/voice-library",
+  "backend_url": "http://127.0.0.1:3910",
+  "brands": {
+    "soccer-attitude": {
+      "name": "Soccer Attitude",
+      "style": "Energetic football commentator",
+      "engine": "supertonic3", "voice": "M1", "speed": 1.12,
+      "effect_preset": "broadcast", "gap_scale": 0.6,
+      "fallback": {"engine": "kittentts", "voice": "expr-voice-5-m", "speed": 1.1},
+      "writing_tips": "Short, punchy sentences. Exclamation marks lift the energy. Name the player early."
+    },
+    "ascend": {
+      "name": "Ascend",
+      "style": "Comforting devotional narrator",
+      "engine": "supertonic3", "voice": "M5", "speed": 0.92,
+      "effect_preset": "warm", "gap_scale": 1.5,
+      "fallback": {"engine": "kittentts", "voice": "expr-voice-3-m", "speed": 0.9},
+      "writing_tips": "Gentle, unhurried sentences. Put each thought or verse in its own paragraph for a longer pause."
+    },
+    "liberia-unchained": {
+      "name": "Liberia Unchained",
+      "style": "Authoritative documentary narrator",
+      "engine": "supertonic3", "voice": "M3", "speed": 0.97,
+      "effect_preset": "broadcast", "gap_scale": 1.2,
+      "fallback": {"engine": "kittentts", "voice": "expr-voice-2-m", "speed": 0.95},
+      "writing_tips": "Full sentences, concrete dates and places. Let one strong line stand alone."
+    },
+    "poza-digital": {
+      "name": "Poza Digital",
+      "style": "Professional news presenter",
+      "engine": "supertonic3", "voice": "F3", "speed": 1.05,
+      "effect_preset": "broadcast", "gap_scale": 0.9,
+      "fallback": {"engine": "kittentts", "voice": "expr-voice-4-f", "speed": 1.0},
+      "writing_tips": "Lead with the news, then the detail. Attribute every claim."
+    },
+    "crixworks": {
+      "name": "CRIXWORKS",
+      "style": "Persuasive commercial narrator",
+      "engine": "supertonic3", "voice": "F4", "speed": 1.06,
+      "effect_preset": "bright", "gap_scale": 0.7,
+      "fallback": {"engine": "kittentts", "voice": "expr-voice-5-f", "speed": 1.05},
+      "writing_tips": "One problem, one promise, one call to action."
+    }
+  },
+  "presets": {
+    "ad-30s": {"name": "30-second advertisement", "min_s": 25, "max_s": 30, "paragraph_gap_ms": 350, "fit_to_length": true},
+    "short-60s": {"name": "60-second YouTube Short", "min_s": 45, "max_s": 60, "paragraph_gap_ms": 450, "fit_to_length": true},
+    "explainer": {"name": "3 to 5 minute explainer", "min_s": 180, "max_s": 300, "paragraph_gap_ms": 700, "fit_to_length": false},
+    "longform": {"name": "10 to 20 minute documentary or devotional", "min_s": 600, "max_s": 1200, "paragraph_gap_ms": 900, "fit_to_length": false}
+  },
+  "pronunciation": {
+    "Weah": "Wayah",
+    "Gbarnga": "Bahnga",
+    "CRIXWORKS": "Crix Works"
+  }
+}

@@ -11,5 +11,7 @@ should never be sent upstream.
 | [ENGINES.md](ENGINES.md) | Which voice engines fit this PC and why |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Known failures on this PC and fixes |
 | [UPSTREAM-SYNC.md](UPSTREAM-SYNC.md) | Pulling future upstream updates safely |
+| [voice-library/](voice-library/README.md) | Brand voices, presets, Claude narration tools, engine benchmark |
+| [test-failures/](test-failures/README.md) | Every baseline test failure by cause, and the open Smart Fit bug |
 
 Baseline tag: `poza-baseline-v1.0` (upstream `v0.6.2-beta.1` + reviewer update + these notes).
